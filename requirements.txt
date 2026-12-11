@@ -1,0 +1,10 @@
+fastapi
+uvicorn[standard]
+duckdb
+networkx
+pandas
+sqlalchemy
+aiosqlite
+passlib[bcrypt]
+python-jose[cryptography]
+python-multipart

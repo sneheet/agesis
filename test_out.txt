@@ -1,0 +1,150 @@
+
+======================================================================
+JHALAWAR
+======================================================================
+
+  Q1: Who is connected to SYN-P-000777?
+    [PASS] answer surfaced: Purushottam Kesari (SYN-PR-000018) is supported by 1 records across 0 sources 
+    [PASS] 5 evidence lines 
+    [PASS] graph pass not required for this question 
+    [PASS] timeline not required 
+    [PASS] tools=['evidence_card'] 
+    [PASS] 12524 ms 
+
+  Q2: How is this person connected to the case?
+    [PASS] answer surfaced: Purushottam Kesari (SYN-PR-000018) is a potential network intermediary 
+    [PASS] 10 evidence lines 
+    [PASS] graph pass not required for this question 
+    [PASS] timeline not required 
+    [PASS] tools=['evidence_card', 'graph_metrics', 'financial_analysis', 'unified_timeline', 'geo_analysis', 'tamper_drill'] 
+    [PASS] 12476 ms 
+
+  Q3: Show the money trail.
+    [PASS] answer surfaced: Account SYN-ACC-000016 shows consolidation pattern (25 in / 13 out, ₹62,520 re 
+    [PASS] 1 evidence lines 
+    [PASS] graph pass not required for this question 
+    [PASS] timeline not required 
+    [PASS] tools=['financial_analysis'] 
+    [PASS] 7916 ms 
+
+  Q4: Show the timeline.
+    [PASS] answer surfaced: Case timeline spans 1750 events; earliest: 2025-04-26T15:00 — Call SYN-PH-9000 
+    [PASS] 5 evidence lines 
+    [PASS] graph pass not required for this question 
+    [PASS] 1750 events available 
+    [PASS] tools=['unified_timeline'] 
+    [PASS] 7926 ms 
+
+  Q5: Show the supporting evidence.
+    [PASS] answer surfaced: Evidence chain intact: True · 0/10 tampered records detected 
+    [PASS] 1 evidence lines 
+    [PASS] graph pass not required for this question 
+    [PASS] timeline not required 
+    [PASS] tools=['tamper_drill'] 
+    [PASS] 7637 ms 
+
+======================================================================
+BENCH
+======================================================================
+
+  Q1: Who is connected to SYN-P-000777?
+    [PASS] answer surfaced: Harkishan Bhati (SYN-P-000777) is supported by 5 records across 1 sources 
+    [PASS] 5 evidence lines 
+    [PASS] graph pass not required for this question 
+    [PASS] timeline not required 
+    [PASS] tools=['evidence_card'] 
+    [PASS] 7661 ms 
+
+  Q2: How is this person connected to the case?
+    [PASS] answer surfaced: Dilip Sawant (SYN-P-000301) is a potential network intermediary 
+    [PASS] 10 evidence lines 
+    [PASS] graph pass not required for this question 
+    [PASS] timeline not required 
+    [PASS] tools=['evidence_card', 'graph_metrics', 'financial_analysis', 'unified_timeline', 'geo_analysis', 'tamper_drill'] 
+    [PASS] 13042 ms 
+
+  Q3: Show the money trail.
+    [PASS] answer surfaced: Account acc-ref-777 shows consolidation pattern (6 in / 0 out, ₹1,350,000 rece 
+    [PASS] 1 evidence lines 
+    [PASS] graph pass not required for this question 
+    [PASS] timeline not required 
+    [PASS] tools=['financial_analysis'] 
+    [PASS] 7605 ms 
+
+  Q4: Show the timeline.
+    [PASS] answer surfaced: Case timeline spans 2480 events; earliest: 2026-03-01T00:00 — Call SYN-PH-9408 
+    [PASS] 5 evidence lines 
+    [PASS] graph pass not required for this question 
+    [PASS] 2480 events available 
+    [PASS] tools=['unified_timeline'] 
+    [PASS] 7936 ms 
+
+  Q5: Show the supporting evidence.
+    [PASS] answer surfaced: Evidence chain intact: True · 3/3 tampered records detected 
+    [PASS] 1 evidence lines 
+    [PASS] graph pass not required for this question 
+    [PASS] timeline not required 
+    [PASS] tools=['tamper_drill'] 
+    [PASS] 7646 ms 
+
+======================================================================
+REDFORT
+======================================================================
+
+  Q1: Who is connected to SYN-P-000777?
+    [PASS] answer surfaced: Aslam Khaleel Bhat (SYN-P-000777) is supported by 260 records across 1 sources 
+    [PASS] 5 evidence lines 
+    [PASS] graph pass not required for this question 
+    [PASS] timeline not required 
+    [PASS] tools=['evidence_card'] 
+    [PASS] 7841 ms 
+
+  Q2: How is this person connected to the case?
+    [PASS] answer surfaced: Aslam Khaleel Bhat (SYN-P-000777) is a potential network intermediary 
+    [PASS] 10 evidence lines 
+    [PASS] graph pass not required for this question 
+    [PASS] timeline not required 
+    [PASS] tools=['evidence_card', 'graph_metrics', 'financial_analysis', 'unified_timeline', 'geo_analysis', 'tamper_drill'] 
+    [PASS] 13342 ms 
+
+  Q3: Show the money trail.
+    [PASS] answer surfaced: Account SYN-P-000111 shows consolidation pattern (56 in / 0 out, ₹25,993,766 r 
+    [PASS] 1 evidence lines 
+    [PASS] graph pass not required for this question 
+    [PASS] timeline not required 
+    [PASS] tools=['financial_analysis'] 
+    [PASS] 7867 ms 
+
+  Q4: Show the timeline.
+    [PASS] answer surfaced: Case timeline spans 3339 events; earliest: 2022-03-20T10:00 — foreign_training 
+    [PASS] 5 evidence lines 
+    [PASS] graph pass not required for this question 
+    [PASS] 3339 events available 
+    [PASS] tools=['unified_timeline'] 
+    [PASS] 7593 ms 
+
+  Q5: Show the supporting evidence.
+    [PASS] answer surfaced: Evidence chain intact: True · 0/0 tampered records detected 
+    [PASS] 1 evidence lines 
+    [PASS] graph pass not required for this question 
+    [PASS] timeline not required 
+    [PASS] tools=['tamper_drill'] 
+    [PASS] 7760 ms 
+  [OK ] jhalawar  Q1   12524ms  all checks pass
+  [OK ] jhalawar  Q2   12476ms  all checks pass
+  [OK ] jhalawar  Q3    7916ms  all checks pass
+  [OK ] jhalawar  Q4    7926ms  all checks pass
+  [OK ] jhalawar  Q5    7637ms  all checks pass
+  [OK ] bench     Q1    7661ms  all checks pass
+  [OK ] bench     Q2   13042ms  all checks pass
+  [OK ] bench     Q3    7605ms  all checks pass
+  [OK ] bench     Q4    7936ms  all checks pass
+  [OK ] bench     Q5    7646ms  all checks pass
+  [OK ] redfort   Q1    7841ms  all checks pass
+  [OK ] redfort   Q2   13342ms  all checks pass
+  [OK ] redfort   Q3    7867ms  all checks pass
+  [OK ] redfort   Q4    7593ms  all checks pass
+  [OK ] redfort   Q5    7760ms  all checks pass
+
+  15/15 passed
+  wrote test_report.json

@@ -1,0 +1,107 @@
+[
+  {
+    "corpus": "jhalawar",
+    "q": 1,
+    "ms": 12524,
+    "ok": true,
+    "issues": []
+  },
+  {
+    "corpus": "jhalawar",
+    "q": 2,
+    "ms": 12476,
+    "ok": true,
+    "issues": []
+  },
+  {
+    "corpus": "jhalawar",
+    "q": 3,
+    "ms": 7916,
+    "ok": true,
+    "issues": []
+  },
+  {
+    "corpus": "jhalawar",
+    "q": 4,
+    "ms": 7926,
+    "ok": true,
+    "issues": []
+  },
+  {
+    "corpus": "jhalawar",
+    "q": 5,
+    "ms": 7637,
+    "ok": true,
+    "issues": []
+  },
+  {
+    "corpus": "bench",
+    "q": 1,
+    "ms": 7661,
+    "ok": true,
+    "issues": []
+  },
+  {
+    "corpus": "bench",
+    "q": 2,
+    "ms": 13042,
+    "ok": true,
+    "issues": []
+  },
+  {
+    "corpus": "bench",
+    "q": 3,
+    "ms": 7605,
+    "ok": true,
+    "issues": []
+  },
+  {
+    "corpus": "bench",
+    "q": 4,
+    "ms": 7936,
+    "ok": true,
+    "issues": []
+  },
+  {
+    "corpus": "bench",
+    "q": 5,
+    "ms": 7646,
+    "ok": true,
+    "issues": []
+  },
+  {
+    "corpus": "redfort",
+    "q": 1,
+    "ms": 7841,
+    "ok": true,
+    "issues": []
+  },
+  {
+    "corpus": "redfort",
+    "q": 2,
+    "ms": 13342,
+    "ok": true,
+    "issues": []
+  },
+  {
+    "corpus": "redfort",
+    "q": 3,
+    "ms": 7867,
+    "ok": true,
+    "issues": []
+  },
+  {
+    "corpus": "redfort",
+    "q": 4,
+    "ms": 7593,
+    "ok": true,
+    "issues": []
+  },
+  {
+    "corpus": "redfort",
+    "q": 5,
+    "ms": 7760,
+    "ok": true,
+    "issues": []
+  }
+]

@@ -1,0 +1,169 @@
+
+=== JHALAWAR ===
+  entity_resolution    {'precision': 1.0, 'recall': 0.9917, 'f1': 0.9959, 'gt_persons': 722, 'engine_groups': 829, 'matched': 720}
+  relationship_recall  {'recall': 0.0, 'gt_edges': 0, 'matched': 0}
+
+=== BENCH ===
+  entity_resolution    {'precision': 1.0, 'recall': 1.0, 'f1': 1.0, 'gt_persons': 700, 'engine_groups': 700, 'matched': 700}
+  relationship_recall  {'recall': 0.0296, 'gt_edges': 812, 'matched': 24}
+  tamper               {'precision': 1.0, 'recall': 1.0, 'f1': 1.0}
+
+=== REDFORT ===
+  entity_resolution    {'precision': 1.0, 'recall': 1.0, 'f1': 1.0, 'gt_persons': 709, 'engine_groups': 709, 'matched': 709}
+  hub_detection        {'gt_hub': 'SYN-P-000777', 'rank_by_hub_score': 1, 'top_3': [{'person_id': 'SYN-P-000777', 'name': 'Aslam Khaleel Bhat', 'cdr_contacts': 274, 'degree': 29, 'hub_score': 0.5464}, {'person_id': 'SYN-P-000112', 'name': 'Handler Ghazi', 'cdr_contacts': 235, 'degree': 27, 'hub_score': 0.49344}, {'person_id': 'SYN-P-0000200', 'name': 'Riyaz Mir', 'cdr_contacts': 207, 'degree': 21, 'hub_score': 0.39542}], 'detected_at_rank_1': True}
+  relationship_recall  {'recall': 0.6667, 'gt_edges': 45, 'matched': 30}
+
+=== SUMMARY ===
+{
+  "jhalawar": {
+    "corpus": "jhalawar",
+    "entity_resolution": {
+      "precision": 1.0,
+      "recall": 0.9917,
+      "f1": 0.9959,
+      "gt_persons": 722,
+      "engine_groups": 829,
+      "matched": 720
+    },
+    "relationship_recall": {
+      "recall": 0.0,
+      "gt_edges": 0,
+      "matched": 0,
+      "sample_misses": []
+    },
+    "seconds": 0.1
+  },
+  "bench": {
+    "corpus": "bench",
+    "entity_resolution": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "gt_persons": 700,
+      "engine_groups": 700,
+      "matched": 700
+    },
+    "relationship_recall": {
+      "recall": 0.0296,
+      "gt_edges": 812,
+      "matched": 24,
+      "sample_misses": [
+        [
+          "SYN-P-000101",
+          "SYN-PH-90000101",
+          "owns_phone"
+        ],
+        [
+          "SYN-P-000123",
+          "SYN-PH-90000123",
+          "owns_phone"
+        ],
+        [
+          "SYN-P-000103",
+          "SYN-PH-90000103",
+          "owns_phone"
+        ],
+        [
+          "SYN-P-000104",
+          "SYN-PH-90000104",
+          "owns_phone"
+        ],
+        [
+          "SYN-P-000105",
+          "SYN-PH-90000105",
+          "owns_phone"
+        ]
+      ]
+    },
+    "tamper": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "detected": [
+        "SYN-CDR-000001",
+        "SYN-DOC-000001",
+        "SYN-DOC-000002"
+      ],
+      "ground_truth": [
+        "SYN-CDR-000001",
+        "SYN-DOC-000001",
+        "SYN-DOC-000002"
+      ]
+    },
+    "seconds": 16.2
+  },
+  "redfort": {
+    "corpus": "redfort",
+    "entity_resolution": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "gt_persons": 709,
+      "engine_groups": 709,
+      "matched": 709
+    },
+    "hub_detection": {
+      "gt_hub": "SYN-P-000777",
+      "rank_by_hub_score": 1,
+      "top_3": [
+        {
+          "person_id": "SYN-P-000777",
+          "name": "Aslam Khaleel Bhat",
+          "cdr_contacts": 274,
+          "degree": 29,
+          "hub_score": 0.5464
+        },
+        {
+          "person_id": "SYN-P-000112",
+          "name": "Handler Ghazi",
+          "cdr_contacts": 235,
+          "degree": 27,
+          "hub_score": 0.49344
+        },
+        {
+          "person_id": "SYN-P-0000200",
+          "name": "Riyaz Mir",
+          "cdr_contacts": 207,
+          "degree": 21,
+          "hub_score": 0.39542
+        }
+      ],
+      "detected_at_rank_1": true
+    },
+    "relationship_recall": {
+      "recall": 0.6667,
+      "gt_edges": 45,
+      "matched": 30,
+      "sample_misses": [
+        [
+          "SYN-P-000102",
+          "SYN-LOC-000017",
+          "rented_premises"
+        ],
+        [
+          "SYN-P-000103",
+          "SYN-LOC-000006",
+          "weapon_recovered_at"
+        ],
+        [
+          "SYN-P-000105",
+          "SYN-LOC-000029",
+          "resident_of"
+        ],
+        [
+          "SYN-P-000109",
+          "SYN-V-0001",
+          "purchased_vehicle"
+        ],
+        [
+          "SYN-P-000101",
+          "SYN-V-0001",
+          "operated_vehicle"
+        ]
+      ]
+    },
+    "seconds": 2.7
+  }
+}
+
+Wrote eval_report.json
