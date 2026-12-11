@@ -1,196 +1,142 @@
-# AEGIS Portable UI/UX Package
+# NEXORA God's Eye / 3D Spatial Intelligence — Handoff Package
 
-A fully isolated, modular, and portable extraction of the **AEGIS (AI-Assisted Investigative Intelligence Platform)** user interface.
+Welcome to the **NEXORA God’s Eye (`/geo`)** complete feature transfer package.
 
-This package contains **only** the reusable UI/UX layer. It has zero dependencies on Python, FastAPI, database engines, or backend AI/LLM services. It uses an adapter architecture that separates presentation logic from data fetching, making it ready to drop into any external project or connect to any REST, GraphQL, or WebSocket API.
-
----
-
-## 1. What Is Included
-
-Everything required to faithfully reproduce the project's original UI/UX has been extracted and organized:
-
-- **All HTML & Page Shells**: Case Picker Gate modal (`#gate`), Global Header (`#top`), Expandable Navigation Rail (`#rail`), Main Workspace (`#work`), Active Case Banner (`#casebar`), Slide-out Inspection Drawer (`#drawer`), and Floating Toast (`#toast`).
-- **All 7 Investigative Screens / Layers**:
-  1. `Overview`: High-level metrics, ranked intermediary lead card, workflow methodology strip, quick action triggers.
-  2. `Network Graph`: Full-screen interactive SVG entity topology, drag-to-pan, wheel-zoom, and entity inspector panel with relationship types and connection jumps.
-  3. `Timeline`: Chronological event feed with category glyphs, critical incident highlighting, entity tags, and ascending/descending sorting.
-  4. `Geospatial Map`: 2D projected SVG coordinate canvas with graticule grid, transit corridors, role-based pin markers, location detail inspector, and 3D globe toggle integration.
-  5. `Evidence Vault`: Dense, searchable, sortable record table with column sorting and verified cryptographic integrity badges.
-  6. `Flash Mode (AI Investigator)`: Split-screen interface with query input, suggestion pills, simulated pipeline execution stages, evidence-backed finding cards, confidence gauges, and live right-column context tabs (Graph / Timeline / Money).
-  7. `Deep Analysis`: Multi-stage deterministic analysis runner with animated progress indicators, live timer, and synthesized intelligence report with cross-case context and raw report modal.
-- **All Reusable Components & Modals**:
-  - Semantic integrity pills (`.pill.ok`, `.pill.alert`, `.pill.warn`, `.pill.info`)
-  - Shimmering skeleton loaders (`.sk`)
-  - Metric stat rows & cards (`.stats`, `.stat`)
-  - Evidence chips with click handlers (`.chip`, `.chip.link`)
-  - Buttons (`.btn`, `.btn.primary`, `.btn.big`)
-  - Dense data tables (`.tbl`, `.tblwrap`)
-  - Raw record slide-out drawer (`#drawer`, `#drawer.open`) with metadata key-value rows, document mentions, and JSON viewer
-  - Dropdown case selector menu (`#caseMenu`)
-  - Floating toast notification system (`#toast`)
-- **All Styles & Design Tokens**:
-  - `styles/theme.css`: Theme variables, typography, custom scrollbars, accessibility resets (`prefers-reduced-motion`).
-  - `styles/layout.css`: Shell layouts, header, rail, workspace, banner, responsive rules.
-  - `styles/components.css`: Buttons, pills, chips, tables, drawer, toast, methodology strip.
-  - `styles/views.css`: Flash mode split layout, pipeline stages, findings, deep analysis report.
-  - `styles/visualizations.css`: Network graph canvas and geospatial map canvas.
-- **All SVG Icons**: 100% vector SVG icons embedded for all navigation buttons, shield logos, status checks, chevrons, close buttons, and pipeline markers.
-- **Data Adapter Layer**: Abstract interface contract (`data-adapter/adapter-interface.js`) and default provider (`data-adapter/default-adapter.js`).
+This folder (`TRANSFER`) is a **completely self-contained handoff** containing all source code, services, shader pipelines, TypeScript types, configuration snippets, styles, and integration instructions required to run God's Eye in your application.
 
 ---
 
-## 2. What Was Intentionally Excluded
+## 1. What Is NEXORA God's Eye?
 
-To keep this package purely focused on the UI/UX presentation:
+**God's Eye** is NEXORA’s geospatial command and reconnaissance subsystem, featuring:
 
-- ❌ **FastAPI Backend & Python Code**: No `app.py`, `engine.py`, `router.py`, `data.py`, or `eval.py`.
-- ❌ **Databases & Local Datasets**: No direct database drivers, SQL connections, or raw corpus files.
-- ❌ **Server-Side AI/LLM Logic**: No OpenAI, Anthropic, or external inference calls.
-- ❌ **Business/Investigative Algorithms**: Graph betweenness scoring, money flow consolidation math, and SHA-256 ledger chaining are handled either by your future backend or simulated via the adapter.
-- ❌ **Authentication & Server Session State**: No cookies, session tokens, or login middleware.
+* **3D Cesium Geospatial Globe**: Real-time 3D planetary rendering with Esri World Satellite Imagery, OpenStreetMap, and optional Cesium Ion 3D photogrammetry / Google 3D Tiles.
+* **Live ADS-B Flight Tracking**: Real-time global flight radar with automatic fallback across **Aviationstack**, **AirLabs**, **OpenSky Network**, and procedural synthetic flight corridors.
+* **Universal Tactical Search Bar**:
+  * ✈ **Flight Numbers / Callsigns** (`AI101`, `6E419`, `EK501`, `AIC682`): Directly locates and centers the matching aircraft at 2,500m tactical distance.
+  * 📍 **Geographic Locations** (`Yelahanka`, `Bengaluru`, `Mumbai`, `Delhi`, `Kempegowda International Airport`): Resolves coordinates and navigates the camera to a 15km overview.
+  * ◎ **Direct Coordinates** (`13.1007, 77.5963`): Direct camera flight to exact latitude/longitude.
+* **Dynamic Sector HUD**: Real-time tactical overlay that dynamically identifies metropolitan and regional maritime sectors (`BENGALURU METRO SECTOR`, `MUMBAI METRO SECTOR`, `ARABIAN SEA SECTOR`, etc.) with `• TACTICAL ORBIT ACTIVE`.
+* **Screen-Space Detection Overlay**: 2D Canvas overlay that renders military-style bounding boxes with real-time screen projection around tracked aircraft and subjects.
+* **Multi-Sensor GLSL Shader Stages**: Switchable real-time post-processing shaders:
+  * Optical Satellite (Normal)
+  * NVG Gen-3 Night Vision (530nm phosphor green)
+  * FLIR Thermal Infrared (Ironbow thermal spectrum)
+  * CRT Analytical Terminal (Phosphor scanlines & curvature)
+  * High-Contrast Recon (Noir)
+  * Arctic Reconnaissance (Snow)
+* **Investigative Network Integration**: 3D polylines linking co-located subjects, burner phones, vehicles, and freight terminals with interactive relationship picking.
+* **Zero-Setup Keyless Mode**: Operates out of the box with zero required API keys or credit cards.
 
 ---
 
-## 3. Directory Layout
+## 2. Main Entry Components
+
+| Component | Path | Use Case |
+| :--- | :--- | :--- |
+| **`GeoAnalysisView`** | `src/components/geo/GeoAnalysisView.tsx` | Recommended. Complete view featuring both the **3D Cesium Globe** and the **2D Tactical Grid** fallback. |
+| **`SpatialIntelligenceView`** | `src/components/spatial/SpatialIntelligenceView.tsx` | Direct 3D Cesium Viewport (Command bar, Shaders, HUD, Universal Search, and Globe). |
+
+---
+
+## 3. Package Structure
 
 ```
-ui-ux/
-├── index.html                       # HTML application shell & gate
+TRANSFER/
+├── README.md                          <- This document
+├── GODS-EYE-FILE-MANIFEST.md          <- Complete inventory of all 32 files
+├── .env.example                       <- Environment variable template (no secrets)
+├── package-requirements.json          <- NPM package dependencies & versions
+├── src/                               <- Complete source code
+│   ├── components/
+│   │   ├── geo/GeoAnalysisView.tsx    <- Entry container (3D/2D switcher)
+│   │   ├── spatial/                   <- Cesium engine, HUD, Overlay, Shaders, Search
+│   │   ├── motion/                    <- Framer Motion page transitions
+│   │   └── common/Badge.tsx           <- Tactical status & entity chips
+│   ├── services/                      <- Flight provider, spatial adapter, geocoding
+│   ├── types/                         <- Spatial & investigation TypeScript definitions
+│   └── data/syntheticData.ts          <- Initial investigation sector seed data
+├── config/
+│   ├── vite.config.snippet.ts         <- Vite plugin & proxy configuration
+│   └── cesium.config.md               <- Cesium WebGL asset bundling guide
 ├── styles/
-│   ├── theme.css                    # Design tokens, variables, typography, reset
-│   ├── layout.css                   # Shell, header, rail, workspace, responsive
-│   ├── components.css               # Pills, cards, tables, buttons, chips, drawer, toast
-│   ├── views.css                    # Flash mode, deep analysis, timeline stream
-│   └── visualizations.css           # Network graph SVG and Geospatial map SVG
-├── data-adapter/
-│   ├── adapter-interface.js         # Interface contract & DataAdapter registry
-│   └── default-adapter.js           # Sample/preview data implementation
-├── visualizations/
-│   ├── graph-renderer.js            # SVG network graph renderer (pan, zoom, layout)
-│   └── map-renderer.js              # 2D SVG map projection & 3D globe toggle
-├── components/
-│   ├── drawer.js                    # Slide-out raw record viewer
-│   ├── toast.js                     # Floating toast notification system
-│   └── case-switcher.js             # Case picker modal & dropdown selector
-├── views/
-│   ├── overview-view.js             # Layer 1: Overview
-│   ├── network-view.js              # Layer 2: Network Graph & Inspector
-│   ├── timeline-view.js             # Layer 3: Timeline Stream
-│   ├── map-view.js                  # Layer 4: Geospatial Map
-│   ├── evidence-view.js             # Layer 5: Evidence Vault Table
-│   ├── flash-view.js                # Layer 6: Flash AI Investigator
-│   └── deep-view.js                 # Layer 7: Deep Analysis
-├── js/
-│   ├── ui-core.js                   # DOM helpers, formatters, and state store
-│   └── app.js                       # Main application boot & layer router
-└── README.md                        # Documentation
+│   └── gods-eye.css                   <- Tactical styles & Cesium credit repositioning
+└── integration/
+    ├── INTEGRATION-GUIDE.md           <- Step-by-step setup guide
+    └── VITE-PROXY-REQUIREMENTS.md     <- Reverse proxy merging guide
 ```
 
 ---
 
-## 4. How to Run the UI (Standalone)
+## 4. Quickstart (Under 5 Minutes)
 
-The package runs out-of-the-box in any modern browser without installing any dependencies:
-
-### Direct File Open
-Simply double-click `index.html` or open `file:///path/to/ui-ux/index.html` in Chrome, Firefox, Safari, or Edge.
-
-### Via Any Static File Server
+### Step 1: Copy Source Files
+Copy the `src/` directory from `TRANSFER/` into your project:
 ```bash
-# Python built-in static server
-python -m http.server 8080 --directory ui-ux
-
-# Node.js npx
-npx serve ui-ux
+cp -r TRANSFER/src/* my-project/src/
 ```
-Then navigate to `http://localhost:8080`.
 
----
+### Step 2: Install NPM Dependencies
+```bash
+npm install cesium@^1.145.0 vite-plugin-cesium@^1.2.23 lucide-react@^1.46.0 framer-motion@^13.4.0 clsx@^2.1.1 tailwind-merge@^3.7.0
+```
 
-## 5. How Another Project Can Integrate This UI
+### Step 3: Update `vite.config.ts`
+Import `vite-plugin-cesium` and add the 4 reverse proxies. See `config/vite.config.snippet.ts` for the complete snippet:
+```typescript
+import cesiumPlugin from 'vite-plugin-cesium';
 
-### Step 1: Copy the `ui-ux/` Folder
-Copy the `ui-ux/` directory into your new project's public or frontend directory.
-
-### Step 2: Implement the Data Adapter Contract
-The UI communicates with data exclusively through `DataAdapter` methods defined in `data-adapter/adapter-interface.js`:
-
-```javascript
-// Example: src/api/my-backend-adapter.js
-
-const MyBackendAdapter = {
-  async getHealth() {
-    const res = await fetch('/api/health');
-    return await res.json();
-  },
-
-  async getCorpora() {
-    const res = await fetch('/api/cases');
-    return await res.json();
-  },
-
-  async getCaseGraph(caseKey) {
-    const res = await fetch(`/api/cases/${caseKey}/graph`);
-    return await res.json();
-  },
-
-  async getCaseFinancial(caseKey) {
-    const res = await fetch(`/api/cases/${caseKey}/financial`);
-    return await res.json();
-  },
-
-  async getCaseTimeline(caseKey, limit = 200) {
-    const res = await fetch(`/api/cases/${caseKey}/timeline?limit=${limit}`);
-    return await res.json();
-  },
-
-  async getCaseGeo(caseKey) {
-    const res = await fetch(`/api/cases/${caseKey}/geo`);
-    return await res.json();
-  },
-
-  async getEntityEvidence(caseKey, entityId) {
-    const res = await fetch(`/api/cases/${caseKey}/evidence/${encodeURIComponent(entityId)}`);
-    return await res.json();
-  },
-
-  async submitQuery(caseKey, question, focusEntityId) {
-    const res = await fetch('/api/query', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ case: caseKey, question, focus: focusEntityId })
-    });
-    return await res.json();
-  },
-
-  async runDeepAnalysis(caseKey, question) {
-    const res = await fetch(`/api/cases/${caseKey}/deep-analysis`, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ question })
-    });
-    return await res.json();
+export default defineConfig({
+  plugins: [react(), tailwindcss(), cesiumPlugin()],
+  server: {
+    proxy: {
+      '/api/opensky': { target: 'https://opensky-network.org/api', changeOrigin: true, rewrite: p => p.replace(/^\/api\/opensky/, '') },
+      '/api/aviationstack': { target: 'https://api.aviationstack.com/v1', changeOrigin: true, rewrite: p => p.replace(/^\/api\/aviationstack/, '') },
+      '/api/airlabs': { target: 'https://airlabs.co/api/v9', changeOrigin: true, rewrite: p => p.replace(/^\/api\/airlabs/, '') },
+      '/api/nominatim': { target: 'https://nominatim.openstreetmap.org', changeOrigin: true, rewrite: p => p.replace(/^\/api\/nominatim/, ''), headers: { 'User-Agent': 'NexoraIntelligence/1.0' } }
+    }
   }
-};
-
-// Register your provider with the UI
-DataAdapter.setProvider(MyBackendAdapter);
+});
 ```
 
-### Step 3: Load Your Adapter
-Include your adapter script in `index.html` after `data-adapter/adapter-interface.js`:
-
-```html
-<script src="data-adapter/adapter-interface.js"></script>
-<!-- Replace default-adapter.js with your adapter -->
-<script src="path/to/my-backend-adapter.js"></script>
+### Step 4: Import Styles
+Import the included stylesheet in your `src/index.css` or `src/main.tsx`:
+```css
+@import "./styles/gods-eye.css";
 ```
+
+### Step 5: Mount Route `/geo`
+In your router or navigation switcher:
+```tsx
+import { GeoAnalysisView } from './components/geo/GeoAnalysisView';
+import { INITIAL_GEO_POINTS } from './data/syntheticData';
+
+// Mount on route '/geo':
+<GeoAnalysisView geoPoints={INITIAL_GEO_POINTS} />
+```
+
+### Step 6: Run Dev Server
+```bash
+npm run dev
+```
+Open `http://localhost:5173/geo` to explore God's Eye!
 
 ---
 
-## 6. Dependencies Required
+## 5. Verification Checklist
 
-- **Runtime Dependencies**: `0` (Zero external JS or CSS libraries required).
-- **Fonts**: `Fira Code` (400, 500, 600) and `Fira Sans` (300, 400, 500, 600, 700), loaded via Google Fonts CDN in `index.html` or locally hostable.
-- **Browser Compatibility**: Any modern browser supporting ES6, CSS Grid, Flexbox, and SVG (Chrome 80+, Firefox 75+, Safari 13+, Edge 80+).
+1. **Globe Rendering**: Cesium renders smooth 3D globe with starry space background and Esri satellite imagery.
+2. **Flight Search**: Type `AI101` in the search bar $\to$ Camera centers smoothly on the aircraft at 2,500m tactical distance.
+3. **Location Search**: Type `Yelahanka` $\to$ Camera glides to Bengaluru North ($13.1007^\circ\text{N}, 77.5963^\circ\text{E}$), and the HUD displays `BENGALURU METRO SECTOR • TACTICAL ORBIT ACTIVE`.
+4. **Coordinate Search**: Type `13.1007, 77.5963` $\to$ Navigates directly to coordinates.
+5. **Sensor Shaders**: Toggle `NVG`, `FLIR`, `CRT`, `Noir`, `Snow` to verify WebGL post-processing shaders.
+6. **Camera Freedom**: Rotate, pitch, zoom, and pan freely after camera movements complete.
+
+---
+
+## 6. Detailed Documentation Links
+
+* [**INTEGRATION-GUIDE.md**](./integration/INTEGRATION-GUIDE.md): Full step-by-step developer integration manual.
+* [**VITE-PROXY-REQUIREMENTS.md**](./integration/VITE-PROXY-REQUIREMENTS.md): Technical proxy and CORS guide.
+* [**GODS-EYE-FILE-MANIFEST.md**](./GODS-EYE-FILE-MANIFEST.md): Inventory and purpose of all 32 files.
+* [**cesium.config.md**](./config/cesium.config.md): Cesium WebGL asset bundling and lifecycle rules.

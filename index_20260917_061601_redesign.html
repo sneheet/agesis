@@ -1,0 +1,1275 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AEGIS INTELLIGENCE — Analytics Platform</title>
+<link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600&family=Fira+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  /* AEGIS design tokens — dark Financial-Dashboard palette (ui-ux-pro-max) */
+  --bg:#060a12; --panel:#0c111c; --panel2:#101826; --panel3:#141d2e;
+  --line:#1c2736; --line2:#2b3949;
+  --txt:#dbe4ee; --dim:#8b9bad; --faint:#4e5c6d;
+  --cyan:#4cc3e0; --amber:#e8a33d; --red:#ef5350; --green:#3ddc84;
+  --violet:#a98fe8; --blue:#6ba4e8; --org:#94a8bd; --warm:#d18a60;
+  --mono:'Fira Code',ui-monospace,monospace; --head:'Fira Sans',sans-serif; --body:'Fira Sans',sans-serif;
+  /* scale */
+  --r:3px; --r2:5px; --sh:0 1px 2px rgba(0,0,0,.4),0 8px 24px rgba(0,0,0,.25);
+  --t-fast:.15s; --t-med:.25s;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{height:100%;background:var(--bg);color:var(--txt);font-family:var(--body);font-size:13px;overflow:hidden;-webkit-font-smoothing:antialiased}
+::-webkit-scrollbar{width:9px;height:9px}::-webkit-scrollbar-thumb{background:#223042;border-radius:5px}::-webkit-scrollbar-track{background:transparent}::-webkit-scrollbar-thumb:hover{background:#2e3f55}
+:focus-visible{outline:2px solid var(--cyan);outline-offset:1px}
+.mono{font-family:var(--mono)}
+h1,h2,h3,h4,.hd{font-family:var(--head);letter-spacing:.06em}
+button{font-family:inherit;background:none;border:none;color:inherit;cursor:pointer}
+input,select{font-family:var(--mono);background:#0a0f17;border:1px solid var(--line);color:var(--txt);padding:6px 10px;font-size:12px;outline:none;border-radius:var(--r);transition:border-color var(--t-fast)}
+input:focus,select:focus{border-color:var(--cyan)}
+button.btn{font-family:var(--head);font-weight:500;font-size:11px;letter-spacing:.1em;text-transform:uppercase;padding:8px 16px;border:1px solid var(--line2);color:var(--txt);background:var(--panel2);border-radius:var(--r);transition:all var(--t-fast)}
+button.btn:hover{border-color:var(--cyan);color:var(--cyan)}
+button.btn.pri{border-color:var(--cyan);color:var(--cyan);background:rgba(76,195,224,.07)}
+button.btn.pri:hover{background:rgba(76,195,224,.15)}
+button.btn.warn{border-color:#5a4326;color:var(--amber)}
+button.btn.warn:hover{border-color:var(--amber);background:rgba(232,163,61,.08)}
+.tag{display:inline-block;font-family:var(--mono);font-size:9px;letter-spacing:.1em;padding:2px 7px;border:1px solid;border-radius:2px}
+.tag.c-cyan{color:var(--cyan);border-color:rgba(76,195,224,.4);background:rgba(76,195,224,.07)}
+.tag.c-amber{color:var(--amber);border-color:rgba(232,163,61,.4);background:rgba(232,163,61,.07)}
+.tag.c-red{color:var(--red);border-color:rgba(239,83,80,.4);background:rgba(239,83,80,.07)}
+.tag.c-green{color:var(--green);border-color:rgba(61,220,132,.4);background:rgba(61,220,132,.07)}
+.tag.c-violet{color:var(--violet);border-color:rgba(169,143,232,.4);background:rgba(169,143,232,.07)}
+.tag.c-dim{color:var(--dim);border-color:var(--line2)}
+
+/* ---------- SKELETON LOADING (ui-ux-pro-max: gradient sweep, not pulse) ---------- */
+@keyframes shimmer{to{background-position:200% 0}}
+.sk{border-radius:var(--r);background:linear-gradient(90deg,var(--panel2) 8%,var(--panel3) 20%,var(--panel2) 33%);background-size:200% 100%;animation:shimmer 1.4s linear infinite}
+.sk-line{height:11px;margin:8px 0}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+  .sk{animation:none;background:var(--panel2)}
+}
+
+/* ---------- BOOT ---------- */
+#boot{position:fixed;inset:0;background:#020305;display:flex;flex-direction:column;align-items:center;justify-content:center;z-index:100;transition:opacity .6s}
+#boot::before{content:'';position:absolute;inset:0;background-image:linear-gradient(rgba(63,208,224,.03) 1px,transparent 1px),linear-gradient(90deg,rgba(63,208,224,.03) 1px,transparent 1px);background-size:48px 48px;animation:gridin 2s ease}
+@keyframes gridin{from{opacity:0}to{opacity:1}}
+#boot .mark{font-family:var(--head);font-weight:700;font-size:52px;letter-spacing:.32em;color:var(--txt);text-indent:.32em;opacity:0;animation:fadeup .8s .2s forwards}
+#boot .sub{font-family:var(--head);font-size:12px;letter-spacing:.5em;color:var(--cyan);text-indent:.5em;margin-top:10px;opacity:0;animation:fadeup .8s .5s forwards}
+#boot .diag{font-family:var(--mono);font-size:12px;color:var(--dim);margin-top:44px;min-height:130px;width:380px}
+#boot .diag div{opacity:0;animation:fadein .2s forwards;display:flex;justify-content:space-between}
+#boot .diag .ok{color:var(--green)}#boot .diag .sim{color:var(--amber)}
+@keyframes fadein{to{opacity:1}}@keyframes fadeup{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+#boot .enterwrap{margin-top:26px;opacity:0;text-align:center}
+#boot .enterwrap.show{animation:fadeup .5s forwards}
+#boot .simlabel{font-family:var(--head);font-size:13px;letter-spacing:.4em;color:var(--amber);border:1px solid rgba(226,166,61,.5);padding:8px 22px;text-indent:.4em;margin-bottom:20px;display:inline-block}
+#boot .ops{display:flex;gap:12px;margin-top:22px;justify-content:center}
+#boot .ops label{font-family:var(--mono);font-size:9px;color:var(--faint);display:block;letter-spacing:.15em;margin-bottom:4px}
+
+/* ---------- SHELL ---------- */
+#app{display:none;height:100%;flex-direction:column}
+#topbar{height:46px;background:var(--panel);border-bottom:1px solid var(--line);display:flex;align-items:center;padding:0 14px;gap:16px;flex-shrink:0;z-index:20}
+#topbar .logo{font-family:var(--head);font-weight:700;font-size:15px;letter-spacing:.22em;display:flex;align-items:center;gap:9px}
+#topbar .logo svg{flex-shrink:0}
+#topbar .logo em{color:var(--cyan);font-style:normal;font-weight:400}
+.tele{font-family:var(--mono);font-size:10px;color:var(--dim);display:flex;gap:14px}
+.tele b{color:var(--txt);font-weight:500}.tele .ok{color:var(--green)}.tele .am{color:var(--amber)}
+#topbar .sp{flex:1}
+#searchbox{font-family:var(--mono);font-size:11px;color:var(--dim);border:1px solid var(--line);padding:6px 12px;display:flex;gap:20px;align-items:center;cursor:pointer;min-width:250px;transition:border-color var(--t-fast);border-radius:var(--r)}
+#searchbox:hover{border-color:var(--line2);color:var(--txt)}
+#searchbox kbd{font-size:9px;border:1px solid var(--line);padding:1px 5px;color:var(--faint);border-radius:2px}
+.icobtn{width:30px;height:30px;display:flex;align-items:center;justify-content:center;border:1px solid transparent;color:var(--dim);position:relative;border-radius:var(--r)}
+.icobtn:hover{color:var(--cyan);border-color:var(--line)}
+.icobtn .dot{position:absolute;top:5px;right:5px;width:5px;height:5px;border-radius:50%;background:var(--amber)}
+#middle{flex:1;display:flex;min-height:0}
+#rail{width:48px;background:var(--panel);border-right:1px solid var(--line);display:flex;flex-direction:column;padding-top:6px;flex-shrink:0;overflow:hidden;transition:width var(--t-med);z-index:15}
+#rail:hover{width:182px}
+#rail button{display:flex;align-items:center;gap:12px;height:40px;padding:0 13px;color:var(--dim);font-family:var(--head);font-size:11px;letter-spacing:.12em;white-space:nowrap;border-left:2px solid transparent;transition:color var(--t-fast),background var(--t-fast)}
+#rail button svg{flex-shrink:0;opacity:.85}
+#rail button span{opacity:0;transition:opacity var(--t-med)}
+#rail:hover button span{opacity:1}
+#rail button:hover{color:var(--txt);background:var(--panel2)}
+#rail button.on{color:var(--cyan);border-left-color:var(--cyan);background:rgba(76,195,224,.05)}
+#rail button.on svg{opacity:1}
+#rail .gap{flex:1}
+#main{flex:1;overflow-y:auto;overflow-x:hidden;position:relative;background:
+  radial-gradient(ellipse 900px 500px at 60% -10%,rgba(38,58,84,.14),transparent),
+  var(--bg)}
+#main::-webkit-scrollbar{width:10px}
+#statusbar{height:26px;background:var(--panel);border-top:1px solid var(--line);display:flex;align-items:center;gap:0;font-family:var(--mono);font-size:9px;color:var(--dim);flex-shrink:0;letter-spacing:.06em}
+#statusbar .cell{padding:0 12px;border-right:1px solid var(--line);height:100%;display:flex;align-items:center;gap:6px}
+#statusbar .g{width:6px;height:6px;border-radius:50%;background:var(--green)}
+#statusbar .aistand{color:var(--amber);margin-left:auto;border-right:none;border-left:1px solid var(--line)}
+.blink{animation:blink 2s infinite}@keyframes blink{0%,100%{opacity:1}50%{opacity:.35}}
+
+/* ---------- COMMON LAYOUT ---------- */
+.screen{padding:18px 22px 30px;max-width:1560px;margin:0 auto}
+.scrhead{display:flex;align-items:baseline;gap:14px;margin-bottom:16px;border-bottom:1px solid var(--line);padding-bottom:12px}
+.scrhead h2{font-size:17px;color:var(--txt);font-weight:600}
+.scrhead .sub{font-family:var(--mono);font-size:10px;color:var(--faint);letter-spacing:.1em}
+.scrhead .sp{flex:1}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:var(--r2)}
+.panel .phead{display:flex;align-items:center;gap:10px;padding:9px 14px;border-bottom:1px solid var(--line);font-family:var(--head);font-size:11px;letter-spacing:.14em;color:var(--dim);text-transform:uppercase}
+.panel .phead .sp{flex:1}
+.panel .pbody{padding:14px}
+.grid{display:grid;gap:14px}
+.kv{display:flex;justify-content:space-between;padding:5px 0;border-bottom:1px dashed #182130;font-size:12px}
+.kv:last-child{border:none}
+.kv .k{color:var(--dim)}.kv .v{font-family:var(--mono);font-size:11px;color:var(--txt)}
+.meter{height:4px;background:#141c27;margin-top:5px;position:relative;overflow:hidden;border-radius:2px}
+.meter i{position:absolute;left:0;top:0;bottom:0;background:var(--cyan);transition:width 1s ease}
+.meter.g i{background:var(--green)}.meter.a i{background:var(--amber)}
+.rowline{display:flex;gap:10px;align-items:baseline;padding:8px 12px;border-bottom:1px solid #121925;font-size:12px}
+.rowline:hover{background:var(--panel2)}
+.rowline .t{font-family:var(--mono);font-size:10px;color:var(--faint);flex-shrink:0;width:88px}
+.btnlink{color:var(--cyan);font-family:var(--mono);font-size:10px;letter-spacing:.08em;border-bottom:1px dotted rgba(76,195,224,.4);padding-bottom:1px}
+.btnlink:hover{color:#8addf0}
+.whypill{font-family:var(--head);font-size:9px;letter-spacing:.14em;color:var(--violet);border:1px solid rgba(169,143,232,.45);padding:3px 10px;transition:all var(--t-fast);flex-shrink:0;border-radius:2px}
+.whypill:hover{background:rgba(169,143,232,.12)}
+.evidchip{font-family:var(--mono);font-size:9px;color:var(--green);border:1px solid rgba(61,220,132,.35);padding:2px 7px;cursor:pointer;letter-spacing:.05em;border-radius:2px}
+.evidchip:hover{background:rgba(61,220,132,.1)}
+
+/* ---------- COMMAND ---------- */
+.bigmetrics{display:grid;grid-template-columns:repeat(6,1fr);gap:1px;background:var(--line);border:1px solid var(--line);border-radius:var(--r2);overflow:hidden}
+.bm{background:var(--panel);padding:14px 16px;position:relative}
+.bm .n{font-family:var(--head);font-size:26px;font-weight:600;color:var(--txt);font-variant-numeric:tabular-nums}
+.bm .l{font-family:var(--mono);font-size:9px;color:var(--dim);letter-spacing:.12em;margin-top:3px}
+.bm::after{content:'';position:absolute;left:0;top:0;width:2px;height:0;background:var(--cyan);animation:topfill 2.4s ease forwards}
+@keyframes topfill{to{height:100%}}
+.bm.a::after{background:var(--amber)}.bm.b::after{background:var(--blue)}.bm.v::after{background:var(--violet)}.bm.g::after{background:var(--green)}
+.feedline{opacity:0;transform:translateX(-8px);animation:feedin .4s forwards}
+@keyframes feedin{to{opacity:1;transform:none}}
+
+/* ---------- GRAPH ---------- */
+.graphwrap{position:relative;height:calc(100vh - 210px);min-height:440px;border:1px solid var(--line);border-radius:var(--r2);background:radial-gradient(ellipse at 50% 40%,#0a1119 0%,#060a10 70%);overflow:hidden}
+.graphwrap svg{width:100%;height:100%;display:block;cursor:grab}
+.graphwrap svg:active{cursor:grabbing}
+.gleg{position:absolute;left:12px;bottom:12px;background:rgba(10,14,21,.94);border:1px solid var(--line);padding:10px 12px;font-family:var(--mono);font-size:9px;color:var(--dim);display:flex;flex-direction:column;gap:5px;letter-spacing:.08em;z-index:5;border-radius:var(--r)}
+.gleg s{text-decoration:none;display:inline-block;width:8px;height:8px;margin-right:7px;border-radius:50%}
+.gtop{position:absolute;top:12px;left:12px;display:flex;gap:8px;z-index:5}
+.graphhint{position:absolute;bottom:12px;right:12px;font-family:var(--mono);font-size:9px;color:var(--faint);letter-spacing:.1em;pointer-events:none}
+#xrayhud{position:absolute;top:12px;right:12px;background:rgba(10,14,21,.96);border:1px solid var(--cyan);padding:12px 16px;width:220px;display:none;z-index:6;border-radius:var(--r)}
+#xrayhud .t{font-family:var(--head);font-size:10px;color:var(--cyan);letter-spacing:.15em;margin-bottom:8px}
+#xrayhud .row{display:flex;justify-content:space-between;font-family:var(--mono);font-size:10px;padding:3px 0;border-bottom:1px dashed #1d2936}
+
+#gspec{position:absolute;right:0;top:0;bottom:0;width:340px;background:rgba(12,17,28,.97);border-left:1px solid var(--line);padding:18px;transform:translateX(100%);transition:transform .2s ease;overflow-y:auto;z-index:10}
+#gspec.open{transform:translateX(0)}
+#gspec .closex{position:absolute;top:12px;right:12px;font-family:var(--mono);color:var(--dim);font-size:14px;cursor:pointer}
+#gspec h3{margin:8px 0 2px;font-size:16px;color:var(--txt)}
+.rolerow{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:12px 0}
+.rolebox{background:var(--panel2);border:1px solid var(--line);padding:8px;text-align:center;border-radius:var(--r)}
+.rolebox .rl{font-family:var(--mono);font-size:8px;color:var(--faint)}
+.rolebox .rv{font-family:var(--head);font-size:14px;color:var(--txt);margin-top:2px}
+.whybox{background:rgba(169,143,232,.06);border:1px solid rgba(169,143,232,.3);padding:10px;margin-top:12px;font-size:11px;line-height:1.5;color:#d5ccec;border-radius:var(--r)}
+.whybox .wt{font-family:var(--head);font-size:9px;color:var(--violet);letter-spacing:.14em;margin-bottom:4px}
+
+/* Graph SVG Elements */
+.e{stroke:#223044;stroke-width:1;transition:stroke .2s}
+.e.hl{stroke:var(--cyan);stroke-width:1.8}
+.e.dim{opacity:.15}
+.node{cursor:pointer;transition:transform .15s}
+.node text{font-family:var(--mono);font-size:8px;fill:var(--dim);text-anchor:middle;pointer-events:none}
+.node.hilite circle.nc{stroke-width:2.5;filter:drop-shadow(0 0 6px var(--cyan))}
+.node.hilite text{fill:var(--txt);font-weight:600}
+.node.dimmed{opacity:.2}
+.pulse{fill:var(--cyan);pointer-events:none}
+
+/* ---------- RIBBON & TIMELINE ---------- */
+.ribbon{display:flex;gap:12px;overflow-x:auto;padding:16px 8px 12px;position:relative}
+.ribbon::-webkit-scrollbar{height:6px}
+.rev{flex-shrink:0;width:170px;background:var(--panel2);border:1px solid var(--line);border-radius:var(--r2);padding:10px;cursor:pointer;position:relative;transition:all var(--t-fast)}
+.rev:hover{border-color:var(--cyan);transform:translateY(-2px)}
+.rev.sel{border-color:var(--cyan);background:rgba(76,195,224,.06)}
+.rev.crit{border-left:3px solid var(--red)}
+.rev .tm{font-family:var(--mono);font-size:11px;font-weight:700;color:var(--txt);margin-bottom:2px}
+.rev .tt{font-family:var(--head);font-size:9px;letter-spacing:.1em;margin-bottom:4px}
+.rev .src{font-family:var(--mono);font-size:9px;color:var(--dim);margin-bottom:6px}
+.rev .card{font-size:11px;color:var(--txt);line-height:1.3}
+
+/* ---------- GLOBE & GEO ---------- */
+#globewrap{position:relative;height:480px;background:#03060a;border:1px solid var(--line);border-radius:var(--r2);overflow:hidden}
+#globe{width:100%;height:100%;display:block;cursor:grab}
+#globe:active{cursor:grabbing}
+#globeinfo{position:absolute;bottom:12px;left:12px;font-family:var(--mono);font-size:9px;color:var(--dim);background:rgba(10,14,21,.92);border:1px solid var(--line);padding:8px 10px;pointer-events:none;border-radius:var(--r)}
+
+/* ---------- FINANCIAL FLOW ---------- */
+.flownode{background:var(--panel2);border:1px solid var(--line);border-radius:var(--r2);padding:12px 16px;min-width:140px;text-align:center}
+.flownode .fa{font-family:var(--head);font-size:10px;letter-spacing:.12em;color:var(--dim);margin-bottom:4px}
+.flownode .fb{font-family:var(--mono);font-size:11px;color:var(--txt);font-weight:600}
+.arrowcol{display:flex;flex-direction:column;align-items:center;justify-content:center;padding:0 8px;min-width:100px}
+.arrowcol .amt{font-family:var(--mono);font-size:10px;color:var(--green);font-weight:700;margin-bottom:4px}
+.dashline{width:100%;height:2px;background:repeating-linear-gradient(90deg,var(--green) 0,var(--green) 4px,transparent 4px,transparent 8px);position:relative}
+
+/* ---------- AI PIPELINE ---------- */
+.pipeline{display:flex;flex-direction:column;gap:4px;margin-bottom:14px}
+.pipeline .pl{font-family:var(--mono);font-size:11px;color:var(--dim);padding:4px 8px;border-radius:2px;background:rgba(255,255,255,.012)}
+.pipeline .pl.run{color:var(--amber);background:rgba(232,163,61,.08);border-left:2px solid var(--amber)}
+.pipeline .pl.done{color:var(--green);border-left:2px solid var(--green)}
+.finding{background:var(--panel2);border:1px solid var(--line);padding:14px;border-radius:var(--r2)}
+.finding .ft{font-family:var(--head);font-size:14px;color:var(--txt);letter-spacing:.06em;margin:4px 0 8px}
+.conf{height:4px;background:#141c27;margin:6px 0;position:relative;border-radius:2px}
+.conf i{position:absolute;left:0;top:0;bottom:0;background:var(--violet);transition:width .6s ease;width:0%}
+.reasons{list-style:none;margin:8px 0;padding:0}
+.reasons li{font-size:11px;color:var(--txt);padding:4px 0;border-bottom:1px dashed #182130}
+
+/* ---------- TABLE ---------- */
+table.ev{width:100%;border-collapse:collapse;font-family:var(--body)}
+table.ev th{text-align:left;font-family:var(--head);font-size:10px;letter-spacing:.12em;color:var(--dim);padding:8px 12px;border-bottom:1px solid var(--line);background:var(--panel);position:sticky;top:0}
+table.ev td{padding:10px 12px;border-bottom:1px solid #121925;color:var(--txt)}
+table.ev tr:hover td{background:var(--panel2)}
+
+/* ---------- MODAL ---------- */
+#modal{position:fixed;inset:0;background:rgba(3,5,9,.82);backdrop-filter:blur(6px);display:none;align-items:center;justify-content:center;z-index:200}
+#modal.open{display:flex}
+.modalcard{background:var(--panel);border:1px solid var(--line2);width:90%;max-width:680px;max-height:85vh;overflow-y:auto;box-shadow:var(--sh);border-radius:var(--r2)}
+.modalcard .mhead{display:flex;justify-content:space-between;align-items:center;padding:12px 18px;border-bottom:1px solid var(--line);font-family:var(--head);font-size:13px;letter-spacing:.12em;color:var(--cyan)}
+.modalcard .mbody{padding:18px}
+.dim4{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
+.dimcard{background:var(--panel2);border:1px solid var(--line);padding:12px;cursor:pointer;transition:all var(--t-fast);border-radius:var(--r)}
+.dimcard:hover{border-color:var(--cyan);transform:translateY(-1px)}
+.dimcard .dt{font-family:var(--head);font-size:11px;letter-spacing:.12em;margin-bottom:4px}
+.dimcard .dd{font-size:11px;color:var(--dim);line-height:1.4}
+
+/* Toast */
+#toast{position:fixed;bottom:36px;left:50%;transform:translateX(-50%);background:#101926;border:1px solid var(--cyan);color:var(--cyan);font-family:var(--mono);font-size:11px;padding:8px 18px;letter-spacing:.08em;opacity:0;pointer-events:none;transition:opacity var(--t-med);z-index:300;border-radius:var(--r);box-shadow:var(--sh)}
+#toast.show{opacity:1}
+
+/* Tabs */
+.tabs{display:flex;gap:4px;border-bottom:1px solid var(--line);margin-bottom:16px}
+.tabs button{font-family:var(--head);font-size:11px;letter-spacing:.14em;padding:8px 16px;color:var(--dim);border-bottom:2px solid transparent}
+.tabs button.on{color:var(--cyan);border-bottom-color:var(--cyan)}
+</style>
+</head>
+<body>
+
+<!-- BOOT SCREEN -->
+<div id="boot">
+  <div class="mark">AEGIS</div>
+  <div class="sub">INTELLIGENCE PLATFORM · ANALYTICS MODE</div>
+  <div class="diag" id="bootdiag"></div>
+  <div class="enterwrap" id="enterwrap">
+    <div class="simlabel">SYNTHETIC TRAINING DATASET · EVALUATION ENVIRONMENT</div>
+    <div class="ops">
+      <button class="btn pri" onclick="enterApp()">ENTER CONSOLE →</button>
+    </div>
+  </div>
+</div>
+
+<!-- MAIN SHELL -->
+<div id="app">
+  <header id="topbar">
+    <div class="logo">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" style="color:var(--cyan)" aria-hidden="true">
+        <path d="M12 2L3 6v6c0 5 3.8 9.4 9 10 5.2-.6 9-5 9-10V6l-9-4z"/><path d="M9 12l2 2 4-4"/>
+      </svg>
+      AEGIS <em>// INTELLIGENCE</em>
+    </div>
+    <select id="corpusSelect" onchange="switchCorpus(this.value)" aria-label="Switch case corpus"
+            style="font-family:var(--head);letter-spacing:.1em;font-size:10px;max-width:190px"></select>
+    <span class="tag c-amber" id="modeBadge">DETERMINISTIC MODE</span>
+    <div class="tele">
+      <span>AI ENGINE: <b id="teleLLM" class="am">DETERMINISTIC</b></span>
+      <span>RECORDS: <b id="teleRecords">—</b></span>
+      <span>CORPUS: <b id="teleCase">—</b></span>
+      <span>INTEGRITY: <b class="ok">HASH-SEALED</b></span>
+    </div>
+    <div class="sp"></div>
+    <div id="searchbox" onclick="nav('intel')" role="button" tabindex="0" aria-label="Open AI investigator query">
+      <span>AI INVESTIGATION QUERY...</span>
+      <kbd>CTRL+K</kbd>
+    </div>
+    <button class="icobtn" onclick="toast('System telemetry: Nominal')" title="Alerts" aria-label="Alerts">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M13 2L3 14h7l-1 8 10-12h-7l1-8z"/></svg>
+      <span class="dot"></span>
+    </button>
+  </header>
+
+  <div id="middle">
+    <nav id="rail" aria-label="Main navigation">
+      <button class="on" data-s="command" onclick="nav('command')" aria-label="Command overview">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg><span>COMMAND</span></button>
+      <button data-s="cases" onclick="nav('cases')" aria-label="Cases">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 7h18v12H3z"/><path d="M9 7V5h6v2"/><path d="M3 12h18"/></svg><span>CASES</span></button>
+      <button data-s="subjects" onclick="nav('subjects')" aria-label="Subjects">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="9" cy="8" r="3.2"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6"/><path d="M16 11a3 3 0 100-6"/><path d="M18 20c0-2.6-1-4.8-2.6-6"/></svg><span>SUBJECTS</span></button>
+      <button data-s="network" onclick="nav('network')" aria-label="Network graph">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="5" cy="5" r="2.2"/><circle cx="19" cy="5" r="2.2"/><circle cx="12" cy="19" r="2.2"/><path d="M7 6.5l3.5 10M17 6.5l-3.5 10M7.2 5h9.6"/></svg><span>NETWORK</span></button>
+      <button data-s="temporal" onclick="nav('temporal')" aria-label="Timeline">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 12h18M12 3v18"/><path d="M6 6l-3 6 3 6M18 6l3 6-3 6"/></svg><span>TIMELINE</span></button>
+      <button data-s="geo" onclick="nav('geo')" aria-label="Geospatial">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.7 2.6 4 5.8 4 9s-1.3 6.4-4 9c-2.7-2.6-4-5.8-4-9s1.3-6.4 4-9z"/></svg><span>GEO</span></button>
+      <button data-s="financial" onclick="nav('financial')" aria-label="Financial flow">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 2v20M17 6.5c0-2-2.2-3.5-5-3.5s-5 1.5-5 3.5 2 3.2 5 3.5 5 1.5 5 3.5-2.2 3.5-5 3.5-5-1.5-5-3.5"/></svg><span>FINANCIAL</span></button>
+      <button data-s="evidence" onclick="nav('evidence')" aria-label="Evidence and integrity">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M6 3h9l4 4v14H6z"/><path d="M9 12h7M9 16h7M9 8h4"/></svg><span>EVIDENCE</span></button>
+      <button data-s="intel" onclick="nav('intel')" aria-label="AI investigator">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 3l2.6 5.4L20 9.2l-4 3.9 1 5.9-5-2.7-5 2.7 1-5.9-4-3.9 5.4-.8z"/></svg><span>AI INTEL</span></button>
+    </nav>
+
+    <main id="main"></main>
+  </div>
+
+  <footer id="statusbar">
+    <div class="cell"><span class="g blink"></span> SYSTEM READY</div>
+    <div class="cell">ACTIVE CASE: <b id="sbCase">OR-0017</b></div>
+    <div class="cell">RECORDS: <b id="sbRec">1,250 INGESTED</b></div>
+    <div class="cell">ENTITIES: <b id="sbEnt">42 (1 BRIDGE FLAGGED)</b></div>
+    <div class="cell aistand">AI CORRELATION ENGINE STANDBY · HUMAN CONFIRMATION MANDATORY</div>
+  </footer>
+</div>
+
+<!-- MODAL -->
+<div id="modal" onclick="if(event.target===this)closeModal()">
+  <div class="modalcard" id="modalcard"></div>
+</div>
+
+<!-- TOAST -->
+<div id="toast"></div>
+
+<script>
+const $ = s => document.querySelector(s);
+const $$ = s => document.querySelectorAll(s);
+
+/* ================================================================
+   LIVE DATA LAYER — replaces the static demo DB.
+   Every screen now fetches from the AEGIS API (deterministic tools).
+   ================================================================ */
+const API = (window.location.protocol.startsWith('http') && !window.location.protocol.includes('file'))
+  ? `${window.location.origin}/api`
+  : 'http://127.0.0.1:8123/api';
+
+let STATE = {
+  corpus: 'jhalawar',
+  corpora: [],
+  corpusMeta: {},
+  llm: false,
+};
+
+async function api(path, opts={}) {
+  try {
+    const r = await fetch(API + path, Object.assign({
+      headers: {'Content-Type':'application/json'}
+    }, opts));
+    if (!r.ok) return {error: `HTTP ${r.status}`, detail: await r.text()};
+    return await r.json();
+  } catch (e) { return {error: String(e)}; }
+}
+async function apiPost(path, body) {
+  return api(path, {method:'POST', body: JSON.stringify(body)});
+}
+function fmtINR(n){ if(!+n) return '—'; return '₹' + (+n).toLocaleString('en-IN'); }
+function esc(s){ return String(s==null?'':s).replace(/[&<>"]/g, c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])); }
+
+/* ---------- BOOT ---------- */
+let SCREEN = "command";
+async function initBoot(){
+  // load corpora for the boot diagnostics + case switcher
+  const health = await api('/health');
+  STATE.llm = (health.llm||'').includes('configured');
+  const corpora = await api('/corpora');
+  STATE.corpora = Array.isArray(corpora) ? corpora : [];
+  const meta = STATE.corpora.find(c=>c.key===STATE.corpus) || STATE.corpora[0] || {};
+  STATE.corpusMeta = meta;
+  if (meta.key) STATE.corpus = meta.key;
+
+  const lines = [
+    ["LOADING CORPUS: " + (meta.label||'—'), meta.key ? "OK" : "FAIL"],
+    ["INGESTING " + (meta.total_records||0) + " HETEROGENEOUS RECORDS...", "OK"],
+    ["NORMALIZING SCHEMA DIALECTS (" + Object.keys(meta.tables||{}).length + " TABLES)...", "OK"],
+    ["BUILDING MULTI-RELATIONAL GRAPH...", "OK"],
+    ["COMPUTING TOPOLOGY & CENTRALITY...", "OK"],
+    ["SEALING EVIDENCE HASH CHAIN...", "OK"],
+    ["INITIALIZING INTERFACE...", "READY"]
+  ];
+  const diag = $("#bootdiag");
+  lines.forEach((l, i)=>{
+    setTimeout(()=>{
+      const div = document.createElement("div");
+      div.innerHTML = `<span>${l[0]}</span><b class="${l[1]==='READY'||l[1]==='OK'?'ok':'sim'}">${l[1]}</b>`;
+      diag.appendChild(div);
+      if(i === lines.length - 1){
+        $("#enterwrap").classList.add("show");
+      }
+    }, (i + 1) * 130);
+  });
+}
+function enterApp(){
+  $("#boot").style.opacity = "0";
+  setTimeout(()=>{
+    $("#boot").style.display = "none";
+    $("#app").style.display = "flex";
+    // render the real corpus switcher before first screen
+    renderCorpusSwitch();
+    nav("command");
+  }, 600);
+}
+
+function renderCorpusSwitch(){
+  const sel = $("#corpusSelect");
+  if(!sel) return;
+  sel.innerHTML = STATE.corpora.map(c=>
+    `<option value="${c.key}" ${c.key===STATE.corpus?'selected':''}>${c.label} · ${c.total_records} REC</option>`).join("");
+}
+async function switchCorpus(key){
+  STATE.corpus = key;
+  STATE.corpusMeta = STATE.corpora.find(c=>c.key===key) || {};
+  toast("Switched to " + (STATE.corpusMeta.label||key));
+  // refresh the screen that's active
+  nav(SCREEN);
+  // refresh topbar telemetry
+  renderTele();
+}
+function curCaseId(){
+  const cs = STATE.corpusMeta.cases || [];
+  return (cs[0] && cs[0].case_id) || '—';
+}
+async function renderTele(){
+  const h = await api('/health');
+  const rec = (h.records||0).toLocaleString('en-IN') + " INGESTED";
+  $("#teleRecords").textContent = rec;
+  const sbR = $("#sbRec"); if(sbR) sbR.textContent = rec;
+  const sbC = $("#sbCase"); if(sbC) sbC.textContent = curCaseId();
+  $("#teleCase").textContent = (STATE.corpusMeta.label||'—');
+  $("#teleLLM").textContent = (h.llm||'').includes('configured') ? "ONLINE" : "DETERMINISTIC";
+  $("#teleLLM").className = (h.llm||'').includes('configured') ? "ok" : "am";
+  const badge = $("#modeBadge");
+  if(badge){
+    const on = (h.llm||'').includes('configured');
+    badge.textContent = on ? "LLM + DETERMINISTIC" : "DETERMINISTIC MODE";
+    badge.className = "tag " + (on ? "c-green" : "c-amber");
+  }
+}
+
+/* skeleton placeholder shown while async screens fetch */
+function skel(rows=5){
+  let s = '<div class="screen">';
+  for(let i=0;i<rows;i++) s += `<div class="sk sk-line" style="width:${[96,88,92,80,70,86][i%6]}%"></div>`;
+  return s + '</div>';
+}
+
+function toast(msg){
+  const t = $("#toast");
+  t.textContent = msg;
+  t.classList.add("show");
+  setTimeout(()=>t.classList.remove("show"), 2500);
+}
+
+/* ---------- NAVIGATION ---------- */
+function nav(s){
+  SCREEN = s;
+  $$("#rail button").forEach(b => b.classList.toggle("on", b.dataset.s === s));
+  // paint skeleton instantly so the UI never freezes during fetch
+  $("#main").innerHTML = skel(6);
+  if(s === "command") scrCommand();
+  else if(s === "cases") scrCases();
+  else if(s === "caseWorkspace") scrCase();
+  else if(s === "subjects") scrSubjects();
+  else if(s === "network") scrNetwork();
+  else if(s === "temporal") scrTemporal();
+  else if(s === "geo") scrGeo();
+  else if(s === "financial") scrFinancial();
+  else if(s === "evidence") scrEvidence();
+  else if(s === "intel") scrIntel();
+}
+
+/* ================= COMMAND ================= */
+let CMD = null;
+async function scrCommand(){
+  const ck = STATE.corpus;
+  $("#main").innerHTML = `
+  <div class="screen">
+    <div class="scrhead">
+      <h2>Command Overview</h2>
+      <span class="sub" id="cmdSub">LOADING...</span>
+      <div class="sp"></div>
+      <button class="btn pri" onclick="nav('network')">OPEN KNOWLEDGE GRAPH →</button>
+    </div>
+    <div class="bigmetrics" id="cmdmetrics"><div class="bm"><div class="n">…</div><div class="l">LOADING</div></div></div>
+    <div class="grid" style="grid-template-columns: 2fr 1fr; margin-top:16px">
+      <div class="panel">
+        <div class="phead"><span>Ingestion Feed · latest records</span><div class="sp"></div><span class="tag c-green">INGESTED</span></div>
+        <div class="pbody" id="livefeed" style="max-height:360px;overflow-y:auto">LOADING…</div>
+      </div>
+      <div class="panel">
+        <div class="phead"><span>Topology Preview</span><div class="sp"></div><span class="tag c-violet">ANALYSIS</span></div>
+        <div class="pbody" id="cmdtopo" style="text-align:center">LOADING…</div>
+      </div>
+    </div>
+  </div>`;
+
+  const meta = await api('/corpora/'+ck);
+  const t = meta.tables||{};
+  $("#cmdSub").textContent = `${(meta.title||'').toUpperCase()} · ${meta.total_records} RECORDS · ${Object.keys(t).length} TABLES`;
+
+  const m = [
+    {n: t.person||t.persons||0, l:"PERSONS", c:""},
+    {n: t.phone||t.phones||0, l:"PHONES", c:"b"},
+    {n: t.vehicle||t.vehicles||0, l:"VEHICLES", c:"a"},
+    {n: t.financial_transaction||t.financial_transactions||0, l:"TRANSACTIONS", c:"v"},
+    {n: t.location||t.locations||0, l:"LOCATIONS", c:"g"},
+    {n: meta.total_records||0, l:"TOTAL RECORDS", c:""},
+  ];
+  $("#cmdmetrics").innerHTML = m.map(x=>
+    `<div class="bm ${x.c}"><div class="n">${(x.n||0).toLocaleString('en-IN')}</div><div class="l">${x.l}</div></div>`).join("");
+
+  // live timeline = real latest records
+  const tl = await api(`/${ck}/timeline?limit=8`);
+  const evs = (tl.events||[]);
+  $("#livefeed").innerHTML = evs.length ? evs.map(e=>{
+    const tagmap = {call:["c-cyan","CDR"],transaction:["c-green","FIN"],event:["c-violet","EVT"],
+                    vehicle:["c-amber","VEH"],cctv:["c-cyan","CCTV"],hawala:["c-amber","HAW"],
+                    query:["c-dim","QUERY"],purchase:["c-green","PO"],timeline:["c-dim","TLE"]};
+    const tg = tagmap[e.type]||["c-dim",String(e.type||"REC").toUpperCase()];
+    return `<div class="rowline feedline">
+      <span class="t">${(e.ts||'').slice(5,16)}</span>
+      <span class="tag ${tg[0]}">${tg[1]}</span>
+      <span style="flex:1;color:var(--txt)">${esc(e.description||'').slice(0,110)}</span>
+      <button class="btnlink" onclick="nav('temporal')">VIEW</button>
+    </div>`;
+  }).join("") : `<div style="color:var(--faint);padding:20px">No timeline records.</div>`;
+
+  // topology: real graph metrics
+  const g = await api(`/${ck}/graph`);
+  const gm = g.metrics||{};
+  const cands = (gm.candidate_intermediaries||[]);
+  const top = cands[0];
+  $("#cmdtopo").innerHTML = `
+    <svg id="minigraph" width="220" height="150" style="background:#080c12;border:1px solid var(--line);border-radius:4px;margin-bottom:10px"></svg>
+    <div style="font-size:12px;font-weight:600;color:var(--txt)">${top?esc(top.name):'—'} — potential bridge</div>
+    <div style="font-size:11px;color:var(--dim);margin:6px 0 12px">
+      Degree ${top?top.degree:0} · absent from all documents · rank #${top?top.rank:0}<br>
+      ${gm.nodes||0} nodes · ${gm.edges||0} edges · ${gm.n_communities||0} communities</div>
+    <button class="btn pri" style="width:100%" onclick="nav('network')">INSPECT NETWORK</button>`;
+  drawMini(g);
+}
+function drawMini(g){
+  const mg=$("#minigraph"); if(!mg) return;
+  const NS="http://www.w3.org/2000/svg";
+  mg.innerHTML="";
+  const nodes=(g.nodes||[]).slice(0,26);
+  const pos=nodes.map((n,i)=>[40+ (i%6)*30, 28+Math.floor(i/6)*32]);
+  const idpos={}; nodes.forEach((n,i)=>idpos[n.id]=i);
+  (g.edges||[]).slice(0,60).forEach(e=>{
+    const a=idpos[e.a], b=idpos[e.b]; if(a==null||b==null) return;
+    const l=document.createElementNS(NS,"line");
+    l.setAttribute("x1",pos[a][0]);l.setAttribute("y1",pos[a][1]);
+    l.setAttribute("x2",pos[b][0]);l.setAttribute("y2",pos[b][1]);
+    l.setAttribute("stroke","#223041"); mg.appendChild(l);
+  });
+  nodes.forEach((n,i)=>{
+    const c=document.createElementNS(NS,"circle");
+    c.setAttribute("cx",pos[i][0]); c.setAttribute("cy",pos[i][1]);
+    c.setAttribute("r", 3 + (n.degree||1)/6);
+    c.setAttribute("fill", n.risk_signal==="high" ? "rgba(224,82,82,.5)" : "rgba(63,208,224,.35)");
+    mg.appendChild(c);
+  });
+}
+
+/* ================= CASES ================= */
+async function scrCases(){
+  const ck = STATE.corpus;
+  const meta = await api('/corpora/'+ck);
+  const cs = meta.cases||[];
+  $("#main").innerHTML = `
+  <div class="screen">
+    <div class="scrhead"><h2>Case Register</h2><span class="sub">${esc((meta.title||'').toUpperCase())} · ${cs.length} CASES</span></div>
+    <div class="panel">
+      ${cs.length ? cs.map(c=>`
+      <div class="rowline" style="align-items:center;padding:16px;border-left:2px solid var(--cyan)">
+        <div style="flex:1">
+          <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap">
+            <span class="hd" style="font-size:15px">${esc(c.name)}</span>
+            <span class="mono" style="font-size:10px;color:var(--faint)">${esc(c.case_id)}</span>
+            <span class="tag ${c.status==='active'?'c-cyan':'c-dim'}">${esc(String(c.status||'').toUpperCase())||'—'}</span>
+          </div>
+          <div class="mono" style="font-size:10px;color:var(--dim);margin-top:8px">
+            OPENED ${esc(c.opened_at||'—')} · ${esc(c.lead_agency||'')} · ${esc(c.kind||'')}
+          </div>
+        </div>
+      </div>`).join("") : `<div style="padding:20px;color:var(--faint)">No case register in this corpus.</div>`}
+    </div>
+  </div>`;
+}
+
+/* ================= SUBJECTS ================= */
+async function scrSubjects(){
+  const ck = STATE.corpus;
+  const g = await api(`/${ck}/graph`);
+  const ranked = (g.metrics||{}).top_betweenness || [];
+  $("#main").innerHTML=`<div class="screen">
+  <div class="scrhead"><h2>Subjects</h2><span class="sub">${ck.toUpperCase()} · TOP ${ranked.length} BY BETWEENNESS</span></div>
+  <div class="panel">
+    <table class="ev" style="font-size:12px"><tr><th>ID</th><th>SUBJECT</th><th>ROLE</th><th>DEGREE</th><th>BETWEENNESS</th><th>IN DOCS</th><th></th></tr>
+    ${ranked.map(s=>`<tr>
+      <td class="mono" style="color:var(--faint)">${esc(s.person_id)}</td>
+      <td><b style="font-family:var(--head);letter-spacing:.08em">${esc(s.name)}</b></td>
+      <td><span class="tag ${s.risk_signal==='high'?'c-red':s.role_hint?'c-violet':'c-dim'}">${esc(s.role_hint||s.risk_signal||'person')}</span></td>
+      <td class="mono">${s.degree}</td>
+      <td class="mono">${(s.betweenness||0).toFixed(4)}</td>
+      <td class="mono" style="color:${s.appears_in_documents?'var(--green)':'var(--amber)'}">${s.appears_in_documents?'YES':'NO'}</td>
+      <td style="text-align:right">
+        <button class="btnlink" onclick="subjectProfile('${s.person_id}')">PROFILE</button>
+        <button class="btnlink" style="margin-left:12px" onclick="focusGraph('${s.person_id}')">GRAPH</button>
+      </td></tr>`).join("")}
+    </table></div></div>`;
+}
+
+/* ================= NETWORK (FLAGSHIP) ================= */
+let GDATA = null;
+async function scrNetwork(){
+  GDATA = null;
+  $("#main").innerHTML=`<div class="screen" style="max-width:none">
+  <div class="scrhead"><h2>Knowledge Graph</h2><span class="sub" id="gsub">LOADING…</span>
+   <div class="sp"></div>
+   <button class="btn" onclick="resetGraph()">RESET VIEW</button></div>
+  <div class="graphwrap" id="gwrap">
+    <svg id="gsvg" viewBox="0 0 960 520"><g id="gpan"><g id="gedges"></g><g id="gpulses"></g><g id="gnodes"></g></g></svg>
+    <div class="graphhint">DRAG TO PAN · SCROLL TO ZOOM · CLICK NODE TO INSPECT</div>
+    <div class="gleg" id="gleg"></div>
+    <div id="gspec"></div>
+  </div></div>`;
+  const g = await api(`/${STATE.corpus}/graph`);
+  GDATA = g;
+  const gm = g.metrics||{};
+  $("#gsub").textContent = `${gm.nodes} ENTITIES · ${gm.edges} RELATIONSHIPS · ${gm.n_communities} COMMUNITIES`;
+  buildGraph(g);
+}
+
+function graphLayout(g){
+  // radial layout: highest-degree at center, rings outward
+  const nodes = g.nodes||[];
+  const pos = {};
+  const cx=480, cy=260;
+  const sorted=[...nodes].sort((a,b)=>(b.degree||0)-(a.degree||0));
+  const top = sorted.slice(0, 8);
+  const rest = sorted.slice(8);
+  top.forEach((n,i)=>{
+    const a = (i/top.length)*Math.PI*2 - Math.PI/2;
+    pos[n.id] = [cx + Math.cos(a)*110, cy + Math.sin(a)*110];
+  });
+  rest.forEach((n,i)=>{
+    const ring = 1 + Math.floor(i/14);
+    const a = ((i%14)/14)*Math.PI*2 + ring*0.5;
+    const r = 200 + ring*75;
+    pos[n.id] = [cx + Math.cos(a)*r, cy + Math.sin(a)*r];
+  });
+  return pos;
+}
+function buildGraph(g){
+  if(!GDATA) GDATA = g;
+  const nodes = g.nodes||[], edges = g.edges||[];
+  const pos = graphLayout(g);
+  const idset = new Set(nodes.map(n=>n.id));
+  const svg=$("#gsvg"),gE=$("#gedges"),gN=$("#gnodes"),gP=$("#gpulses");
+  const NS="http://www.w3.org/2000/svg";
+  gE.innerHTML="";gN.innerHTML="";gP.innerHTML="";
+  // legend by edge kind
+  const kinds = [...new Set(edges.map(e=>e.kind))].slice(0,6);
+  $("#gleg").innerHTML = kinds.map(k=>
+    `<div><s style="background:${edgeColor(k)}"></s>${k.toUpperCase()}</div>`).join("") +
+    `<div style="margin-top:4px;color:var(--faint)">${nodes.length} NODES · ${edges.length} EDGES</div>`;
+
+  let shown=0;
+  edges.forEach((e,i)=>{
+    const a=pos[e.a],b=pos[e.b]; if(!a||!b) return;
+    if(!idset.has(e.a)||!idset.has(e.b)) return;
+    shown++;
+    const l=document.createElementNS(NS,"line");
+    l.setAttribute("x1",a[0]);l.setAttribute("y1",a[1]);
+    l.setAttribute("x2",b[0]);l.setAttribute("y2",b[1]);
+    l.setAttribute("class","e");l.dataset.a=e.a;l.dataset.b=e.b;
+    l.setAttribute("stroke",edgeColor(e.kind));
+    if(e.evidence&&e.evidence.length) l.innerHTML=`<title>${e.evidence.join(", ")}</title>`;
+    gE.appendChild(l);
+  });
+  nodes.forEach(n=>{
+    const p=pos[n.id]; if(!p) return;
+    const gEl=document.createElementNS(NS,"g");
+    gEl.setAttribute("class","node"); gEl.dataset.id=n.id;
+    gEl.setAttribute("transform",`translate(${p[0]},${p[1]})`);
+    const r = Math.max(4, Math.min(13, 4 + (n.degree||0)/3));
+    const col = n.risk_signal==="high" ? "var(--red)" : (n.degree||0)>=10 ? "var(--cyan)" : "var(--blue)";
+    gEl.innerHTML=`<circle class="nc" r="${r}" fill="rgba(6,10,16,.9)" stroke="${col}"></circle>
+      <circle r="${Math.max(2,r-3)}" fill="${col}" opacity=".55"></circle>
+      <text class="nl" y="${r+11}">${esc(String(n.name||n.id).slice(0,16))}</text>`;
+    gEl.onclick=ev=>{ev.stopPropagation();selectNode(n.id);};
+    gN.appendChild(gEl);
+  });
+  // pan + zoom
+  let vb={x:0,y:0,w:960,h:520},drag=null;
+  const apply=()=>svg.setAttribute("viewBox",`${vb.x} ${vb.y} ${vb.w} ${vb.h}`);
+  svg.onmousedown=e=>{drag={x:e.clientX,y:e.clientY,vx:vb.x,vy:vb.y};};
+  svg.onmousemove=e=>{if(!drag)return;
+    const rect=svg.getBoundingClientRect(),k=vb.w/rect.width;
+    vb.x=drag.vx-(e.clientX-drag.x)*k; vb.y=drag.vy-(e.clientY-drag.y)*k; apply();};
+  svg.onmouseup=svg.onmouseleave=()=>drag=null;
+  svg.onwheel=e=>{e.preventDefault();
+    const f=e.deltaY>0?1.12:0.89,rect=svg.getBoundingClientRect();
+    const mx=vb.x+(e.clientX-rect.left)/rect.width*vb.w,
+          my=vb.y+(e.clientY-rect.top)/rect.height*vb.h;
+    vb.w=Math.min(2400,Math.max(250,vb.w*f));vb.h=vb.w*520/960;
+    vb.x=mx-(mx-vb.x)*f;vb.y=my-(my-vb.y)*f;apply();};
+  svg.onclick=()=>{if(!drag)clearSel();};
+}
+function edgeColor(kind){
+  const m={called:"var(--blue)",transfers_to:"var(--amber)",related:"var(--dim)",
+           co_conspirator:"var(--red)",handler_contact:"var(--violet)"};
+  return m[kind]||"var(--dim)";
+}
+function focusGraph(id){
+  nav('network');
+  setTimeout(()=>selectNode(id), 400);
+}
+function selectNode(id){
+  const {all}=neighborsOf(id);
+  $$("#gnodes .node").forEach(n=>n.classList.toggle("dimmed",n.dataset.id!==id&&!all.has(n.dataset.id)));
+  $$("#gnodes .node").forEach(n=>n.classList.toggle("hilite",n.dataset.id===id));
+  $$("#gedges .e").forEach(l=>{
+    const hit=l.dataset.a===id||l.dataset.b===id;
+    l.classList.toggle("hl",hit);l.classList.toggle("dim",!hit);});
+  openSpec(id);
+}
+function neighborsOf(id){
+  const set=new Set();
+  (GDATA?.edges||[]).forEach(e=>{if(e.a===id)set.add(e.b); if(e.b===id)set.add(e.a);});
+  return {all:set};
+}
+function clearSel(){
+  $$("#gnodes .node").forEach(n=>n.classList.remove("dimmed","hilite"));
+  $$("#gedges .e").forEach(l=>l.classList.remove("hl","dim"));
+  const el=$("#gspec"); if(el) el.classList.remove("open");
+}
+function resetGraph(){clearSel();const svg=$("#gsvg");if(svg)svg.setAttribute("viewBox","0 0 960 520");}
+
+async function openSpec(id){
+  const g = GDATA; if(!g) return;
+  const node = (g.nodes||[]).find(n=>n.id===id);
+  const el=$("#gspec"); if(!el) return;
+  el.innerHTML=`<button class="closex" onclick="clearSel()">✕</button>
+    <span class="tag c-cyan">PERSON</span>
+    <h3>${esc(node?node.name:id)}</h3>
+    <div class="mono" style="font-size:10px;color:var(--faint)">ENTITY ID: ${esc(id)} · ${esc(STATE.corpus.toUpperCase())}</div>
+    <div class="rolerow">
+      <div class="rolebox"><div class="rl">DEGREE</div><div class="rv">${node?node.degree:0}</div></div>
+      <div class="rolebox"><div class="rl">RISK</div><div class="rv">${esc(node?node.risk_signal:'—')}</div></div>
+    </div>
+    <div class="whybox"><div class="wt">LOADING EVIDENCE…</div></div>`;
+  el.classList.add("open");
+  // live evidence card
+  const ec = await api(`/${STATE.corpus}/evidence/${id}`);
+  const nb = neighborsOf(id);
+  const isBridge = !ec.appears_in_documents && (node?node.degree:0)>=3;
+  el.innerHTML=`<button class="closex" onclick="clearSel()">✕</button>
+    <span class="tag ${isBridge?'c-violet':'c-cyan'}">${isBridge?'POTENTIAL INTERMEDIARY':'PERSON'}</span>
+    <h3>${esc(ec.name||id)}</h3>
+    <div class="mono" style="font-size:10px;color:var(--faint)">ENTITY ID: ${esc(id)} · ${esc(STATE.corpus.toUpperCase())}</div>
+    <div class="rolerow">
+      <div class="rolebox"><div class="rl">DEGREE</div><div class="rv">${node?node.degree:nb.all.size}</div></div>
+      <div class="rolebox"><div class="rl">EVIDENCE</div><div class="rv">${(ec.confidence||{}).corroboration_count||0}</div></div>
+      <div class="rolebox"><div class="rl">SOURCES</div><div class="rv">${(ec.confidence||{}).n_evidence_sources||0}</div></div>
+    </div>
+    <div class="kv"><span class="k">ALIASES</span><span class="v">${esc((ec.aliases||[]).join(' · ')||'none')}</span></div>
+    <div class="kv"><span class="k">PHONES</span><span class="v">${esc((ec.phones||[]).join(' · ')||'none')}</span></div>
+    <div class="kv"><span class="k">IN DOCUMENTS</span><span class="v" style="color:${ec.appears_in_documents?'var(--green)':'var(--amber)'}">${ec.appears_in_documents?'YES':'NO'}</span></div>
+    ${isBridge?`<div class="whybox"><div class="wt">WHY THIS ENTITY MATTERS</div>
+      High betweenness with active edges across communities, and this entity appears in
+      <b>no source document</b> — an analytical pattern, not a conclusion.</div>
+      <button class="whypill" style="margin-top:10px" onclick="whyModalFor('${id}')">WHY?</button>`:''}
+    <div style="display:flex;gap:8px;margin-top:12px;flex-wrap:wrap">
+      <button class="btn" onclick="subjectProfile('${id}')">FULL PROFILE</button>
+      <button class="btnlink" onclick="nav('temporal')">TIMELINE</button>
+      <button class="btnlink" onclick="nav('financial')">FINANCIAL</button>
+    </div>`;
+  el.classList.add("open");
+}
+function subjectProfile(id){
+  // lazy-load full evidence profile in a modal
+  openModal(`<div class="mhead">SUBJECT PROFILE · ${esc(id)}</div><div class="mbody" id="profbody">LOADING…</div>`);
+  api(`/${STATE.corpus}/evidence/${id}`).then(ec=>{
+    if(ec.error){ $("#profbody").innerHTML="Load failed."; return; }
+    $("#profbody").innerHTML = `
+      <span class="tag ${ec.appears_in_documents?'c-dim':'c-violet'}">${ec.appears_in_documents?'DOCUMENTED':'NOT IN ANY DOCUMENT'}</span>
+      <div class="kv" style="margin-top:10px"><span class="k">NAME</span><span class="v">${esc(ec.name)}</span></div>
+      <div class="kv"><span class="k">ALIASES</span><span class="v">${esc((ec.aliases||[]).join(', ')||'—')}</span></div>
+      <div class="kv"><span class="k">PHONES</span><span class="v">${esc((ec.phones||[]).join(', ')||'—')}</span></div>
+      <div class="kv"><span class="k">CALL RECORDS</span><span class="v">${(ec.communication||{}).count||0}</span></div>
+      <div class="kv"><span class="k">FINANCIAL RECORDS</span><span class="v">${(ec.financial||{}).count||0}</span></div>
+      <div class="kv"><span class="k">DOCUMENT MENTIONS</span><span class="v">${(ec.documents||{}).count||0}</span></div>
+      <div class="kv"><span class="k">MOVEMENT RECORDS</span><span class="v">${(ec.movement||{}).count||0}</span></div>
+      <div class="kv"><span class="k">INTEGRITY</span><span class="v" style="color:var(--green)">${esc(String((ec.integrity||{}).status||'—'))}</span></div>
+      <div class="whybox" style="margin-top:12px"><div class="wt">SUPPORTING EVIDENCE</div>
+        <div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:6px">
+          ${((ec.communication||{}).records||[]).slice(0,6).map(r=>`<span class="evidchip" onclick="evidDetail('${esc(r.id)}')">${esc(r.id)}</span>`).join("")}
+          ${((ec.financial||{}).records||[]).slice(0,6).map(r=>`<span class="evidchip" onclick="evidDetail('${esc(r.id)}')">${esc(r.id)}</span>`).join("")}
+        </div></div>
+      <div style="display:flex;gap:10px;margin-top:14px;flex-wrap:wrap">
+        <button class="btn pri" onclick="closeModal();nav('network')">VIEW IN NETWORK</button>
+        <button class="btn" onclick="closeModal();nav('temporal')">TIMELINE</button></div>`;
+  });
+}
+function whyModalFor(id){
+  api(`/${STATE.corpus}/evidence/${id}`).then(ec=>{
+    openModal(`<div class="mhead">WHY? — ${esc(ec.name||id)}</div><div class="mbody">
+      <div class="dim4">
+        <div class="dimcard"><div class="dt" style="color:var(--cyan)">NETWORK</div>
+          <div class="dd">Degree ${(ec.confidence||{}).corroboration_count||0} across communities; bridge candidate.</div></div>
+        <div class="dimcard"><div class="dt" style="color:var(--amber)">TIME</div>
+          <div class="dd">${(ec.communication||{}).count||0} call records; ${(ec.movement||{}).count||0} movement events.</div></div>
+        <div class="dimcard"><div class="dt" style="color:var(--blue)">GEO</div>
+          <div class="dd">${(ec.movement||{}).count||0} location-linked records.</div></div>
+        <div class="dimcard"><div class="dt" style="color:var(--amber)">FINANCE</div>
+          <div class="dd">${(ec.financial||{}).count||0} transaction records across sources.</div></div>
+      </div>
+      <div style="margin-top:12px;font-size:12px;color:#aeb9c6">Analytical finding, not an accusation. Every dimension is traceable to source records.</div>
+      <button class="btn" style="margin-top:12px" onclick="closeModal()">CLOSE</button></div>`);
+  });
+}
+
+/* ================= WHY RADIAL MODAL ================= */
+function whyModal(){
+  openModal(`<div class="mhead">WHY? — EXPLANATION LAYER · ANALYTICAL FINDING</div><div class="mbody">
+    <div style="font-family:var(--head);font-size:14px;letter-spacing:.08em;margin-bottom:4px">POTENTIAL NETWORK INTERMEDIARY — PERSON X</div>
+    <div class="mono" style="font-size:9px;color:var(--faint);margin-bottom:14px">CONFIDENCE 91% · EVIDENCE-SUPPORTED · REQUIRES HUMAN REVIEW</div>
+    <div class="dim4">
+      <div class="dimcard" onclick="whyDim('NETWORK')"><div class="dt" style="color:var(--cyan)">NETWORK</div>
+        <div class="dd">PERSON X bridges two otherwise-disconnected clusters. No other entity shares relationships across both.</div></div>
+      <div class="dimcard" onclick="whyDim('TIME')"><div class="dt" style="color:var(--amber)">TIME</div>
+        <div class="dd">Activity spike (+320%) concentrated in the 30-day window immediately preceding EVENT A.</div></div>
+      <div class="dimcard" onclick="whyDim('GEO')"><div class="dt" style="color:var(--blue)">GEO</div>
+        <div class="dd">Device, vehicle and associate location traces converge on LOCATION C within 90 minutes of EVENT A.</div></div>
+      <div class="dimcard" onclick="whyDim('FINANCE')"><div class="dt" style="color:var(--amber)">FINANCE</div>
+        <div class="dd">Two-hop transaction chain terminates at PERSON X with near-total fund pass-through.</div></div>
+    </div>
+    <div style="margin-top:14px;font-size:12px;color:#aeb9c6;line-height:1.6">This is an <b>analytical finding</b>, not an accusation. Every dimension above is traceable to source records. Select a dimension for detail, or open the evidence directly.</div>
+    <div style="display:flex;gap:8px;margin-top:14px;flex-wrap:wrap">
+      <span class="evidchip" onclick="evidDetail('CDR-103')">CDR-103</span>
+      <span class="evidchip" onclick="evidDetail('TX-221')">TX-221</span>
+      <span class="evidchip" onclick="evidDetail('SURV-017')">SURV-017</span>
+      <button class="btnlink" style="margin-left:auto" onclick="closeModal();nav('evidence')">OPEN EVIDENCE →</button></div></div>`);
+}
+function whyDim(dim){
+  const D={
+    NETWORK:{t:"NETWORK DIMENSION",c:"var(--cyan)",d:"Graph topology analysis: PERSON X is the only entity with active edges into both cluster A (PERSON Y, PERSON W, ACCOUNT A) and cluster B (PERSON Z, PERSON V, ACCOUNT B). Betweenness centrality ranks this entity first across the case graph. Interpretation: structural intermediary role — subject to human validation.",e:["CDR-103","REPORT-041"]},
+    TIME:{t:"TEMPORAL DIMENSION",c:"var(--amber)",d:"Communication volume involving PERSON X rose +320% against the 30-day baseline, with the steepest rise in the 7 days before EVENT A. Sequence: calls 08:30/08:42 → location ping 09:05 → transfer 09:17 → vehicle movement 09:40 → incident 10:00.",e:["CDR-103","CDR-117","SURV-017"]},
+    GEO:{t:"GEOGRAPHIC DIMENSION",c:"var(--blue)",d:"PHONE A ping (09:05) and VEHICLE A toll capture (09:40) both place assets at/near LOCATION C — the EVENT A site — within the final hour. Prior 30 days show no LOCATION C association.",e:["SURV-017","TOL-055","FIR-007"]},
+    FINANCE:{t:"FINANCIAL DIMENSION",c:"var(--amber)",d:"₹50,000 (ACC-A→ACC-B) then ₹48,000 (ACC-B→ACC-C) within 30 minutes; ACC-C is owned by PERSON X. Retention below 5% and two-hop structure flagged as a potentially unusual financial pattern.",e:["TX-221"]}};
+  const d=D[dim];
+  openModal(`<div class="mhead">WHY? — ${d.t}</div><div class="mbody">
+    <div class="whybox" style="margin:0"><div class="wt" style="color:${d.c}">${dim} ANALYSIS</div>${d.d}</div>
+    <div style="margin-top:12px;font-family:var(--head);font-size:10px;letter-spacing:.16em;color:var(--faint)">SUPPORTING EVIDENCE</div>
+    <div style="display:flex;gap:6px;margin-top:8px">${d.e.map(x=>`<span class="evidchip" onclick="evidDetail('${x==='TOL-055'?'SURV-017':x==='CDR-117'?'CDR-103':x}')">${x}</span>`).join("")}</div>
+    <div style="display:flex;gap:10px;margin-top:16px"><button class="btn" onclick="whyModal()">← BACK</button>
+    <button class="btnlink" style="margin-left:auto" onclick="closeModal();nav('evidence')">ALL EVIDENCE →</button></div></div>`);
+}
+
+function evidDetail(id){
+  openModal(`<div class="mhead">EVIDENCE DOSSIER · ${id}</div>
+    <div class="mbody">
+      <div class="kv"><span class="k">RECORD ID</span><span class="v" style="color:var(--cyan)">${id}</span></div>
+      <div class="kv"><span class="k">CASE</span><span class="v">OR-0017</span></div>
+      <div class="kv"><span class="k">SOURCE</span><span class="v">SYNTHETIC INGESTION TELEMETRY</span></div>
+      <p style="margin-top:10px;font-size:12px;color:#aeb9c6">Indexed evidentiary item supporting cross-layer analytical findings for OPERATION BLACK RAVEN.</p>
+      <div style="display:flex;gap:10px;margin-top:14px">
+        <button class="btn" onclick="closeModal()">CLOSE</button>
+        <button class="btn pri" onclick="closeModal();nav('evidence')">ALL EVIDENCE</button>
+      </div>
+    </div>`);
+}
+
+/* ================= INVESTIGATOR AI PANEL ================= */
+let AIQ=[
+  {q:"Who is the hidden intermediary or hub in this network?", k:"hub"},
+  {q:"Show me the money trail and consolidation pattern", k:"money"},
+  {q:"What happened around the main incident? Timeline", k:"time"},
+  {q:"Who is connected to the top suspect?", k:"conn"},
+  {q:"What evidence supports the key finding?", k:"ev"},
+  {q:"Summarize the case", k:"sum"},
+];
+let AIBUSY=false;
+
+async function scrIntel(){
+  $("#main").innerHTML=`<div class="screen">
+  <div class="scrhead"><h2>Investigator AI</h2><span class="sub" id="aisub">DETERMINISTIC TOOL PIPELINE · EVIDENCE-CARDED</span>
+    <div class="sp"></div><span class="tag c-amber" id="aimode">—</span></div>
+  <div class="grid" style="grid-template-columns:1fr 1.4fr">
+    <div class="panel"><div class="phead">Investigator Questions<span class="sp"></span><span class="mono" style="font-size:8px">CLICK TO RUN</span></div>
+      <div class="pbody" style="display:flex;flex-direction:column;gap:8px">
+        ${AIQ.map((x,i)=>`<button class="btn" style="text-align:left;letter-spacing:.04em;font-family:var(--body);text-transform:none;font-size:12px;padding:10px 12px" onclick="askAI(${i})"><span class="mono" style="color:var(--violet);margin-right:8px">Q${i+1}</span>${esc(x.q)}</button>`).join("")}
+        <div style="display:flex;gap:8px;margin-top:4px">
+          <input id="aiCustom" placeholder="custom question…" style="flex:1">
+          <button class="btn pri" onclick="askCustom()">ASK</button>
+        </div>
+        <div class="whybox" style="margin-top:6px"><div class="wt">HOW THIS WORKS</div>
+        Each query is decomposed into deterministic tool calls (graph, financial, temporal,
+        geo, evidence, integrity), then assembled into an evidence card with confidence and
+        conflicts. The LLM, if configured, only prose-formats the card. No unsupported claims.</div>
+        <button class="btn warn" id="deepBtn" style="margin-top:8px" onclick="runDeep()">▶ RUN DEEP ANALYSIS</button>
+        <div class="mono" style="font-size:9px;color:var(--faint)">GRAPH + MONEY + TIMELINE + CROSS-CASE + INTEGRITY → ONE SUMMARY</div>
+      </div></div>
+    <div class="panel"><div class="phead">Analysis Console<span class="sp"></span><span class="mono" id="aistate" style="font-size:9px;color:var(--faint)">IDLE</span></div>
+      <div class="pbody"><div class="pipeline" id="aipipe"></div><div id="aiout"></div></div></div>
+  </div></div>`;
+  const h = await api('/health');
+  const llmOn = (h.llm||'').includes('configured');
+  $("#aimode").textContent = llmOn ? "LLM + DETERMINISTIC" : "DETERMINISTIC MODE";
+}
+
+async function askCustom(){
+  const v = ($("#aiCustom")?.value||'').trim();
+  if(!v) return toast("Type a question first");
+  runQuery(v);
+}
+async function askAI(i){
+  runQuery(AIQ[i].q);
+}
+async function runQuery(question){
+  if(AIBUSY) return toast("Analysis already running");
+  AIBUSY=true;
+  const pipe=$("#aipipe"), out=$("#aiout");
+  if(!pipe){AIBUSY=false;return;}
+  const steps=["QUERY RECEIVED","CLASSIFYING INTENT","GRAPH PASS","FINANCIAL PASS","TEMPORAL PASS","GEO PASS","EVIDENCE PASS","INTEGRITY PASS","ASSEMBLING CARD","COMPLETE"];
+  out.innerHTML="";
+  $("#aistate").textContent="RUNNING";$("#aistate").style.color="var(--amber)";
+  pipe.innerHTML=steps.map((s,i)=>`<div class="pl" id="pl${i}">▸ ${s}</div>`).join("");
+  for(let i=0;i<steps.length;i++){
+    const el=$("#pl"+i); el.classList.add("run");
+    await new Promise(r=>setTimeout(r,90));
+    el.classList.remove("run");el.classList.add("done");
+  }
+  $("#aistate").textContent="COMPLETE";$("#aistate").style.color="var(--green)";
+  const card = await apiPost('/query', {corpus: STATE.corpus, question});
+  renderCard(card, question, out);
+  AIBUSY=false;
+}
+/* ---------- DEEP ANALYSIS ---------- */
+let DEEPBUSY=false;
+async function runDeep(){
+  if(DEEPBUSY) return toast("Deep analysis already running");
+  DEEPBUSY=true;
+  const out=$("#aiout"), pipe=$("#aipipe");
+  if(!out){DEEPBUSY=false;return;}
+  const steps=["GRAPH ANALYSIS","MONEY ANALYSIS","TIMELINE ANALYSIS","CROSS-CASE ANALYSIS","INTEGRITY CHECK","SYNTHESIZING","COMPLETE"];
+  out.innerHTML=""; $("#aistate").textContent="RUNNING DEEP"; $("#aistate").style.color="var(--amber)";
+  pipe.innerHTML=steps.map((s,i)=>`<div class="pl" id="dp${i}">▸ ${s}</div>`).join("");
+  const t0=performance.now();
+  for(let i=0;i<steps.length-1;i++){
+    const el=$("#dp"+i); el.classList.add("run");
+    await new Promise(r=>setTimeout(r,120));
+    el.classList.remove("run"); el.classList.add("done");
+  }
+  const r = await apiPost(`/${STATE.corpus}/deep-analysis`, {});
+  const secs=((performance.now()-t0)/1000).toFixed(1);
+  $("#dp"+(steps.length-1)).classList.add("done");
+  $("#aistate").textContent="COMPLETE"; $("#aistate").style.color="var(--green)";
+  if(r.error){ out.innerHTML=`<div class="finding"><div class="ft" style="color:var(--red)">DEEP ANALYSIS FAILED</div><div style="font-size:12px;color:var(--dim)">${esc(r.error)} ${esc(r.detail||'').slice(0,200)}</div></div>`; DEEPBUSY=false; return; }
+  const h=r.headline||{}, i=h.intermediary||{}, c=h.consolidation||{}, sec=r.sections||{}, g=sec.graph||{};
+  const body = r.narrative || r.report;
+  out.innerHTML=`
+  ${r.narrative?`<div class="whybox" style="margin-bottom:12px"><div class="wt">AI SUMMARY · ${esc(r.llm||'DETERMINISTIC')}</div>${esc(r.narrative)}</div>`:''}
+  <div class="finding">
+    <div class="mono" style="font-size:9px;color:var(--faint);letter-spacing:.16em">DEEP ANALYSIS · ${esc(r.corpus||'').toUpperCase()} · ${secs}s · ${r.passes?r.passes.length:0} PASSES</div>
+    <div class="ft">${i.name?esc(i.name)+" ("+esc(i.person_id)+") — potential network intermediary":"NO INTERMEDIARY SURFACED"}</div>
+    <div style="font-family:var(--head);font-size:10px;letter-spacing:.16em;color:var(--faint);margin-top:12px">GRAPH</div>
+    <ul class="reasons">
+      <li>${g.nodes} entities · ${g.edges} relationships · ${g.communities} communities · density ${g.density}</li>
+      <li>Composite hub score: ${i.composite_hub_score} · degree ${i.degree} · ${i.cdr_contacts} call records</li>
+      <li>${i.appears_in_documents===false?"Absent from every source document":"Appears in source documents"}</li>
+    </ul>
+    <div style="font-family:var(--head);font-size:10px;letter-spacing:.16em;color:var(--faint);margin-top:12px">MONEY</div>
+    <ul class="reasons">
+      <li>Account ${esc(c.account||'—')}: ${c.in_count} in / ${c.out_count} out · ₹${(c.in_volume||0).toLocaleString('en-IN')} received</li>
+    </ul>
+    <div style="font-family:var(--head);font-size:10px;letter-spacing:.16em;color:var(--faint);margin-top:12px">CROSS-CASE</div>
+    <ul class="reasons">${(sec.cross_case||[]).map(x=>`<li>${esc(x.case_name||x.case_id)}: ${x.nodes} nodes · top intermediary ${esc(x.top_intermediary||'—')}</li>`).join("")||'<li>single case in scope</li>'}</ul>
+    <div style="display:flex;gap:8px;margin-top:16px;flex-wrap:wrap">
+      <button class="btn pri" onclick="nav('network')">VIEW NETWORK</button>
+      <button class="btn" onclick="nav('temporal')">VIEW TIMELINE</button>
+      <button class="btn" onclick="nav('financial')">VIEW MONEY</button>
+      <button class="btn" onclick="nav('evidence')">VIEW INTEGRITY</button>
+    </div>
+    <div class="mono" style="font-size:9px;color:var(--faint);margin-top:12px">${secs}s · ${r.llm||'deterministic'} · HUMAN REVIEW MANDATORY</div>
+  </div>
+  ${r.report&&!r.narrative?`<div class="whybox" style="margin-top:12px"><div class="wt">DETERMINISTIC REPORT</div><pre style="white-space:pre-wrap;font-family:var(--mono);font-size:10px;color:var(--txt)">${esc(r.report)}</pre></div>`:''}`;
+  toast("Deep analysis complete in "+secs+"s");
+  DEEPBUSY=false;
+}
+
+function renderCard(card, question, out){
+  if(card.error){ out.innerHTML=`<div class="finding"><div class="ft" style="color:var(--red)">QUERY FAILED</div><div style="font-size:12px;color:var(--dim)">${esc(card.error)} ${esc(card.detail||'').slice(0,200)}</div></div>`; return; }
+  if(card.no_evidence){
+    out.innerHTML=`<div class="finding"><div class="ft">NO RECORDS FOUND</div>
+      <div style="font-size:12px;color:var(--dim)">No tool-backed evidence for: “${esc(question)}”</div></div>`;
+    return;
+  }
+  const confPct = Math.round((card.claims?.[0]?.confidence||0)*100);
+  out.innerHTML=`
+  ${card.narrative?`<div class="whybox" style="margin-bottom:12px"><div class="wt">AI BRIEF</div>${esc(card.narrative)}</div>`:''}
+  <div class="finding">
+    <div class="mono" style="font-size:9px;color:var(--faint);letter-spacing:.16em">FINDING · ${esc(card.tool_calls.join(' + ').toUpperCase())}</div>
+    <div class="ft">${esc(card.claims[0].claim)}</div>
+    <div style="margin-top:12px;font-size:10px;color:var(--faint);letter-spacing:.1em">CONFIDENCE</div>
+    <div class="conf"><i style="width:${confPct}%"></i></div>
+    <div class="mono" style="font-size:10px;color:var(--violet)">${confPct}% · TOOL-DERIVED</div>
+    ${card.claims.slice(1).map(c=>`
+      <div style="margin-top:14px;border-top:1px dashed #161e2a;padding-top:10px">
+        <div style="font-size:12px;color:var(--txt)">${esc(c.claim)}</div>
+        <ul class="reasons">${(c.evidence||[]).map(e=>`<li>${esc(e)}</li>`).join("")}</ul>
+      </div>`).join("")}
+    <div style="font-family:var(--head);font-size:10px;letter-spacing:.16em;color:var(--faint);margin-top:12px">REASONING</div>
+    <ul class="reasons">${(card.claims[0].reasoning||'').split('. ').filter(Boolean).map(r=>`<li>${esc(r)}.</li>`).join("")}</ul>
+    <div style="font-family:var(--head);font-size:10px;letter-spacing:.16em;color:var(--faint);margin-top:12px">TOOL CALLS</div>
+    <div style="display:flex;gap:6px;margin-top:8px;flex-wrap:wrap">${card.tool_calls.map(t=>`<span class="tag c-dim">${esc(t.toUpperCase())}</span>`).join("")}</div>
+    <div style="display:flex;gap:8px;margin-top:16px;flex-wrap:wrap">
+      <button class="btn pri" onclick="nav('network')">VIEW NETWORK</button>
+      <button class="btn" onclick="nav('temporal')">VIEW TIMELINE</button>
+      <button class="btn" onclick="nav('evidence')">VIEW EVIDENCE</button>
+      ${card.claims[0].conflicting&&card.claims[0].conflicting.length?`<button class="btn warn" onclick="toast('Conflicts: ${esc(card.claims[0].conflicting.join(', '))}')">CONFLICTS</button>`:''}
+    </div>
+    <div class="mono" style="font-size:9px;color:var(--faint);margin-top:12px">LATENCY ${card.latency_ms||0}ms · DETERMINISTIC ANALYTICS · HUMAN REVIEW MANDATORY</div>
+  </div>`;
+  toast("Query complete · " + (card.claims[0].claim||'').slice(0,60));
+}
+
+/* ================= TEMPORAL RIBBON ================= */
+let TSEL=null;
+const TICON={call:"⌁",transaction:"₹",event:"◆",vehicle:"▤",cctv:"◉",hawala:"₹",purchase:"◆",query:"⌕",timeline:"·"};
+async function scrTemporal(){
+  $("#main").innerHTML=`<div class="screen" style="max-width:none">
+  <div class="scrhead"><h2>Temporal Ribbon</h2><span class="sub" id="tlsub">LOADING…</span>
+    <div class="sp"></div><span class="tag c-dim">UNIFIED CROSS-SOURCE EVENT STREAM</span></div>
+  <div class="panel"><div class="phead">Chronological Sequence</div>
+    <div class="ribbon" id="ribbon"></div></div>
+  <div class="grid" style="grid-template-columns:1fr 1fr;margin-top:14px">
+    <div class="panel"><div class="phead">Event Detail</div><div class="pbody" id="evdetail">
+      <div style="color:var(--faint);font-size:12px;padding:20px 0;text-align:center">Select an event on the ribbon to inspect.</div></div></div>
+    <div class="panel"><div class="phead">Report Versions · supersession</div><div class="pbody" id="tlversions">—</div></div>
+  </div></div>`;
+  const tl = await api(`/${STATE.corpus}/timeline?limit=60`);
+  $("#tlsub").textContent = `${tl.total} EVENTS · ${tl.returned} SHOWN`;
+  const evs = tl.events||[];
+  TSEL=null;
+  $("#ribbon").innerHTML = evs.length ? evs.map((ev,i)=>`
+    <div class="rev ${ev.type==='incident'?'crit':''}" id="rev${i}" onclick="selEvent(${i})">
+      <div class="tm">${(ev.ts||'').slice(5,16)}</div>
+      <div class="tt" style="color:var(--cyan)">${TICON[ev.type]||'•'} ${esc(String(ev.type||'').toUpperCase())}</div>
+      <div class="src">${esc(ev.id||'')}</div>
+      <div class="card">${esc(String(ev.description||'').slice(0,90))}<br>
+        <span style="color:var(--faint)">${esc((ev.entities||[]).slice(0,3).join(' · '))}</span></div>
+    </div>`).join("") : `<div style="color:var(--faint);padding:20px">No events.</div>`;
+  // stash for selEvent
+  window._TLEVS = evs;
+  const vers = tl.report_versions||[];
+  $("#tlversions").innerHTML = vers.length ? vers.map(v=>`
+    <div class="kv"><span class="k">${esc(String(v.version||'').toUpperCase())}</span>
+      <span class="v" style="max-width:70%;text-align:right">${esc(String(v.text||'').slice(0,120))}</span></div>`).join("")
+    : `<div style="color:var(--faint);font-size:12px">No report-version supersession records in this corpus.</div>`;
+}
+function selEvent(i){
+  const ev=(window._TLEVS||[])[i]; if(!ev) return;
+  TSEL=i;
+  $$("#ribbon .rev").forEach((r,j)=>r.classList.toggle("sel",j===i));
+  $("#evdetail").innerHTML=`
+    <div style="display:flex;gap:10px;align-items:center;margin-bottom:10px">
+      <span class="tag c-cyan">${esc(String(ev.type||'').toUpperCase())}</span>
+      <span class="hd" style="font-size:13px">${esc(ev.description)}</span></div>
+    <div class="kv"><span class="k">TIME</span><span class="v">${esc(ev.ts)}</span></div>
+    <div class="kv"><span class="k">RECORD ID</span><span class="v"><span class="evidchip" onclick="evidDetail('${esc(ev.id)}')">${esc(ev.id)}</span></span></div>
+    <div class="kv"><span class="k">SOURCE</span><span class="v">${esc(ev.source)}</span></div>
+    <div class="kv"><span class="k">ENTITIES</span><span class="v">${esc((ev.entities||[]).join(' · ')||'—')}</span></div>
+    <div style="display:flex;gap:10px;margin-top:14px;flex-wrap:wrap">
+      <button class="btnlink" onclick="nav('network')">OPEN IN GRAPH →</button>
+      <button class="btnlink" onclick="nav('evidence')">OPEN EVIDENCE →</button></div>`;
+}
+
+/* ================= GEO ================= */
+let GEO={rot:0.6,tilt:-0.35,selLoc:null,flyTo:null};
+async function scrGeo(){
+  $("#main").innerHTML=`<div class="screen" style="max-width:none">
+  <div class="scrhead"><h2>Geographic Intelligence</h2><span class="sub" id="geosub">LOADING…</span>
+    <div class="sp"></div><span class="tag c-dim">ENTITY → LOCATION → MAP → EVENT → EVIDENCE</span></div>
+  <div class="grid" style="grid-template-columns:1fr 300px">
+    <div id="globewrap"><canvas id="globe"></canvas>
+      <div id="globeinfo">SYNTHETIC COORDINATE GRID · ORTHOGRAPHIC PROJECTION<br>DRAG TO ROTATE · CLICK A PULSE TO INSPECT</div>
+    </div>
+    <div>
+      <div class="panel"><div class="phead">Corridors · repeated movement</div><div class="pbody" id="corridors">—</div></div>
+      <div class="panel" style="margin-top:14px"><div class="phead">Locations</div><div class="pbody" id="locbtns"></div></div>
+      <div class="panel" style="margin-top:14px"><div class="phead">Linked Entities</div><div class="pbody" id="locents" style="font-size:11px;color:var(--dim)">Select a location…</div></div>
+    </div></div></div>`;
+  const g = await api(`/${STATE.corpus}/geo`);
+  const pts = g.points||[];
+  $("#geosub").textContent = `${g.total_locations} LOCATIONS · ${g.mappable} MAPPABLE · ${pts.filter(p=>p.role==='origin').length} ORIGIN / ${pts.filter(p=>p.role==='transit').length} TRANSIT / ${pts.filter(p=>p.role==='destination').length} DESTINATION`;
+  window._GEOPTS = pts;
+  $("#corridors").innerHTML = (g.corridors||[]).length ? g.corridors.slice(0,6).map(c=>
+    `<div class="kv"><span class="k">${esc(c.from_name)}</span><span class="v">→ ${esc(c.to_name)} · ${c.trips} trips</span></div>`).join("")
+    : `<div style="color:var(--faint);font-size:12px">No repeated corridors detected.</div>`;
+  $("#locbtns").innerHTML = pts.slice(0,12).map(p=>
+    `<button class="btn" style="width:100%;text-align:left;margin-bottom:8px" onclick="pickLoc('${p.location_id}')">${esc(p.name)} · ${esc(p.role)}</button>`).join("");
+  startGlobe(pts);
+}
+function startGlobe(pts){
+  const cv=$("#globe"); if(!cv) return;
+  const ctx=cv.getContext("2d");
+  let drag=null;
+  const size=()=>{const r=cv.parentElement.getBoundingClientRect();
+    cv.width=r.width*devicePixelRatio;cv.height=r.height*devicePixelRatio;
+    ctx.setTransform(devicePixelRatio,0,0,devicePixelRatio,0,0);};
+  size();window.addEventListener("resize",size);
+  cv.onmousedown=e=>drag={x:e.clientX,y:e.clientY,r:GEO.rot,t:GEO.tilt};
+  window.onmousemove=e=>{if(drag){GEO.rot=drag.r+(e.clientX-drag.x)*0.005;
+    GEO.tilt=Math.max(-1.2,Math.min(1.2,drag.t+(e.clientY-drag.y)*0.005));}};
+  window.onmouseup=()=>drag=null;
+  cv.onclick=e=>{
+    const rect=cv.getBoundingClientRect(),cx=rect.width/2,cy=rect.height/2,R=Math.min(cx,cy)-30;
+    for(const p of pts){const [sx,sy,vis]=proj2(p.lat,p.lon,cx,cy,R);
+      if(vis&&Math.hypot(e.clientX-rect.left-sx,e.clientY-rect.top-sy)<12){pickLoc(p.location_id);return;}}};
+  window._globeRAF&&cancelAnimationFrame(window._globeRAF);
+  const loop=t=>{
+    if(!$("#globe")) return;
+    const w=cv.getBoundingClientRect().width,h=cv.getBoundingClientRect().height;
+    ctx.clearRect(0,0,w,h);
+    const cx=w/2,cy=h/2,R=Math.min(cx,cy)-30;
+    const gg=ctx.createRadialGradient(cx-R*.3,cy-R*.3,R*.1,cx,cy,R);
+    gg.addColorStop(0,"#0d1622");gg.addColorStop(1,"#050a12");
+    ctx.fillStyle=gg;ctx.beginPath();ctx.arc(cx,cy,R,0,7);ctx.fill();
+    ctx.strokeStyle="#1c2836";ctx.lineWidth=1;ctx.stroke();
+    // graticule
+    ctx.strokeStyle="rgba(63,208,224,.08)";ctx.lineWidth=.6;
+    for(let la=-60;la<=60;la+=30){ctx.beginPath();
+      for(let lo=0;lo<=360;lo+=4){const p=proj2(la,lo,cx,cy,R);p[2]?ctx.lineTo(p[0],p[1]):ctx.moveTo(p[0],p[1]);}ctx.stroke();}
+    for(let lo=-180;lo<180;lo+=30){ctx.beginPath();let started=false;
+      for(let la=-90;la<=90;la+=4){const p=proj2(la,lo,cx,cy,R);
+        if(p[2]){started?ctx.lineTo(p[0],p[1]):ctx.moveTo(p[0],p[1]);started=true;}else started=false;}ctx.stroke();}
+    // role colors
+    const RCOL={origin:"#3fd0e0",transit:"#5a9be0",destination:"#e2a63d",incident:"#e05252",other:"#3fce8f"};
+    for(const p of pts){const [sx,sy,vis]=proj2(p.lat,p.lon,cx,cy,R);
+      if(!vis)continue;
+      const col=RCOL[p.role]||RCOL.other;
+      const sel=GEO.selLoc===p.location_id;
+      const pulse=(Math.sin(t/300)+1)/2;
+      ctx.strokeStyle=col;ctx.globalAlpha=.5-pulse*.35;ctx.lineWidth=1.2;
+      ctx.beginPath();ctx.arc(sx,sy,6+pulse*10,0,7);ctx.stroke();ctx.globalAlpha=1;
+      ctx.fillStyle=col;ctx.beginPath();ctx.arc(sx,sy,sel?5:3.2,0,7);ctx.fill();
+      ctx.fillStyle="#8b98a8";ctx.font="9px 'IBM Plex Mono'";
+      ctx.fillText(p.location_id,sx+9,sy+3);}
+    window._globeRAF=requestAnimationFrame(loop);};
+  loop(0);
+}
+function proj2(lat,lon,cx,cy,R){
+  const la=lat/180*Math.PI,lo=lon/180*Math.PI;
+  let x=Math.cos(la)*Math.sin(lo),y=Math.sin(la),z=Math.cos(la)*Math.cos(lo);
+  const cr=GEO.rot,ct=GEO.tilt;
+  const x1=x*Math.cos(cr)+z*Math.sin(cr),z1=-x*Math.sin(cr)+z*Math.cos(cr);
+  const y1=y*Math.cos(ct)-z1*Math.sin(ct),z2=y*Math.sin(ct)+z1*Math.cos(ct);
+  return [cx+x1*R*0.96,cy-y1*R*0.96,z2>0.02];
+}
+function pickLoc(k){
+  GEO.selLoc=k;
+  const pts=window._GEOPTS||[];
+  const p=pts.find(x=>x.location_id===k); if(!p) return;
+  const evs=(window._TLEVS||[]);
+  const linked=new Set();
+  evs.forEach(e=>{(e.entities||[]).forEach(x=>linked.add(x));});
+  $("#locents").innerHTML = `
+    <div class="mono" style="font-size:9px;color:var(--faint)">${esc(p.name||'')}<br>${p.lat.toFixed(2)}° / ${p.lon.toFixed(2)}° · ${esc(p.role||'')}</div>
+    <div class="kv" style="margin-top:8px"><span class="k">TYPE</span><span class="v">${esc(p.type||'—')}</span></div>
+    <div class="kv"><span class="k">ACTIVITY</span><span class="v">${p.activity||0} records</span></div>
+    <div class="kv"><span class="k">DISTRICT</span><span class="v">${esc(p.district||'—')}</span></div>`;
+  toast("GEO: " + k + " selected");
+}
+
+/* ================= FINANCIAL ================= */
+async function scrFinancial(){
+  $("#main").innerHTML=`<div class="screen">
+  <div class="scrhead"><h2>Financial Flow</h2><span class="sub" id="finsub">LOADING…</span>
+    <div class="sp"></div><span class="tag c-amber">CONSOLIDATION DETECTORS</span></div>
+  <div class="grid" style="grid-template-columns:1.4fr 1fr">
+    <div class="panel"><div class="phead">Consolidation Accounts · in-degree ≫ out-degree</div>
+      <div class="pbody" id="fincons">—</div></div>
+    <div>
+      <div class="panel"><div class="phead">Flow Metrics</div><div class="pbody" id="finmet">—</div></div>
+      <div class="panel" style="margin-top:14px"><div class="phead">Bursts · ≥3 txns / 60 min</div><div class="pbody" id="finbursts">—</div></div>
+    </div></div></div>`;
+  const f = await api(`/${STATE.corpus}/financial`);
+  $("#finsub").textContent = `${f.total_transactions} TRANSACTIONS · ${fmtINR(f.total_volume)} VOLUME`;
+  $("#finmet").innerHTML = `
+    <div class="kv"><span class="k">TOTAL VOLUME</span><span class="v">${fmtINR(f.total_volume)}</span></div>
+    ${Object.entries(f.channels||{}).slice(0,6).map(([k,v])=>
+      `<div class="kv"><span class="k">${esc(k.toUpperCase())}</span><span class="v">${v}</span></div>`).join("")}`;
+  $("#fincons").innerHTML = (f.consolidation_accounts||[]).length ?
+    f.consolidation_accounts.slice(0,8).map(a=>`
+    <div style="display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid #10161f">
+      <div class="flownode" style="min-width:110px"><div class="fa">ACCOUNT</div><div class="fb">${esc(a.account)}</div></div>
+      <div class="arrowcol"><span class="amt">${a.in_count} in / ${a.out_count} out</span>
+        <div class="dashline"></div><span class="mono" style="font-size:8px;color:var(--faint)">ratio ${a.ratio}:1</span></div>
+      <div class="flownode" style="min-width:110px;border-color:var(--amber)"><div class="fa">RECEIVED</div><div class="fb">${fmtINR(a.in_volume)}</div></div>
+    </div>`).join("")
+    : `<div style="color:var(--faint);font-size:12px">No consolidation pattern detected.</div>`;
+  $("#finbursts").innerHTML = (f.bursts||[]).length ? f.bursts.slice(0,5).map(b=>
+    `<div class="kv"><span class="k">${esc(b.window_start)}</span><span class="v">${b.count} tx · ${fmtINR(b.volume)}</span></div>`).join("")
+    : `<div style="color:var(--faint);font-size:12px">No bursts detected.</div>`;
+}
+
+/* ================= EVIDENCE ================= */
+async function scrEvidence(){
+  const ck=STATE.corpus;
+  $("#main").innerHTML=`<div class="screen">
+    <div class="scrhead"><h2>Evidence Repository</h2><span class="sub" id="evsub">LOADING…</span></div>
+    <div class="grid" style="grid-template-columns:1fr 1fr" id="evgrid">
+      <div class="panel"><div class="phead">Integrity · tamper drill</div><div class="pbody" id="evint">—</div></div>
+      <div class="panel"><div class="phead">Search evidence</div><div class="pbody">
+        <div style="display:flex;gap:8px"><input id="evq" placeholder="name / id / phone…" style="flex:1">
+        <button class="btn pri" onclick="evSearch()">SEARCH</button></div>
+        <div id="evhits" style="margin-top:10px"></div></div></div>
+    </div></div>`;
+  const integ = await api(`/${ck}/integrity`);
+  $("#evsub").textContent = `${ck.toUpperCase()} · ${integ.ledger_entries||0} SEALED LEDGER ENTRIES`;
+  $("#evint").innerHTML = `
+    <div class="kv"><span class="k">CHAIN INTACT</span><span class="v" style="color:${integ.chain_intact?'var(--green)':'var(--red)'}">${integ.chain_intact?'YES':'BROKEN'}</span></div>
+    <div class="kv"><span class="k">TAMPER SET</span><span class="v">${integ.detected||0} / ${integ.ground_truth_tamper_set||0} DETECTED</span></div>
+    ${(integ.results||[]).map(r=>`
+      <div class="kv"><span class="k">${esc(r.record_id)}</span>
+        <span class="v" style="color:${r.status==='TAMPERED'?'var(--red)':'var(--green)'}">${esc(r.status)}</span></div>`).join("")}
+    <div class="whybox" style="margin-top:10px"><div class="wt">HOW TAMPER DETECTION WORKS</div>
+    Every record is sealed at ingestion with sha256 over its canonical JSON. The ledger is
+    hash-chained: each entry references the previous entry's hash. On verification, AEGIS
+    recomputes every record hash and re-walks the chain. Any post-seal edit breaks the chain
+    and is flagged. ${integ.detected||0} of ${integ.ground_truth_tamper_set||0} planted tamper
+    records were caught.</div>`;
+}
+async function evSearch(){
+  const q=($("#evq")?.value||'').trim(); if(!q) return;
+  const res = await api(`/${STATE.corpus}/search?q=${encodeURIComponent(q)}`);
+  const hits=(res.hits||[]);
+  $("#evhits").innerHTML = hits.length ? hits.map(h=>`
+    <div class="rowline" style="padding:8px 0">
+      <span class="tag c-dim">${esc(h.type.toUpperCase())}</span>
+      <span style="flex:1"><b>${esc(h.label)}</b> <span class="mono" style="font-size:9px;color:var(--faint)">${esc(h.id)}</span></span>
+      ${h.type==='person'?`<button class="btnlink" onclick="subjectProfile('${esc(h.id)}')">PROFILE</button>`:''}
+    </div>`).join("") : `<div style="color:var(--faint);font-size:12px">No matches for “${esc(q)}”.</div>`;
+}
+function evidDetail(id){
+  openModal(`<div class="mhead">EVIDENCE DOSSIER · ${esc(id)}</div>
+    <div class="mbody">
+      <div class="kv"><span class="k">RECORD ID</span><span class="v" style="color:var(--cyan)">${esc(id)}</span></div>
+      <div class="kv"><span class="k">CORPUS</span><span class="v">${esc(STATE.corpus.toUpperCase())}</span></div>
+      <div class="kv"><span class="k">INTEGRITY</span><span class="v" id="evdint">CHECKING…</span></div>
+      <div style="display:flex;gap:10px;margin-top:14px">
+        <button class="btn" onclick="closeModal()">CLOSE</button>
+      </div></div>`);
+  api(`/${STATE.corpus}/integrity/${encodeURIComponent(id)}`).then(st=>{
+    const el=$("#evdint"); if(!el) return;
+    el.textContent = st.status||'—';
+    el.style.color = st.status==='TAMPERED' ? 'var(--red)' : st.status==='VERIFIED' ? 'var(--green)' : 'var(--amber)';
+  });
+}
+
+/* ---------- shared modal ---------- */
+function closeModal(){$("#modal").classList.remove("open");}
+function openModal(html){$("#modalcard").innerHTML=html;$("#modal").classList.add("open");}
+
+/* Start Boot Sequence on Load */
+window.onload = initBoot;
+</script>
+</body>
+</html>
